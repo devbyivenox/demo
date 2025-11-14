@@ -1,0 +1,1119 @@
+<!-- index.html -->
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Rally & Roam — Private Padel & Luxury Concierge</title>
+
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind Play CDN (prototype) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind config overrides (colors, fonts) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ivory: '#F6F4F1',
+                        champagne: '#C9A66B',
+                        midnight: '#0A2133',
+                        emerald: '#2F6A59',
+                        anthracite: '#1B1F23'
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif']
+                    },
+                    spacing: {
+                        '18': '4.5rem'
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --champagne: #C9A66B;
+            --ivory: #F6F4F1;
+            --midnight: #0A2133;
+            --emerald: #2F6A59;
+        }
+
+        /* Subtle parallax hero (prototype) */
+        .hero-bg {
+            background-image: url('https://img.freepik.com/free-vector/gradient-golden-linear-background_23-2148936878.jpg?semt=ais_hybrid&w=740&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        /* Soft vignette */
+        .hero-overlay {
+            background: linear-gradient(180deg, rgba(10, 33, 51, 0.12), rgba(10, 33, 51, 0.55));
+        }
+
+        /* Gold focus ring for keyboard users */
+        .focus-gold:focus {
+            outline: 3px solid rgba(201, 166, 107, 0.22);
+            outline-offset: 3px;
+        }
+
+        /* Image subtle lift */
+        .img-lift:hover {
+            transform: translateY(-8px) scale(1.01);
+        }
+
+        .img-lift {
+            transition: transform 280ms ease;
+        }
+
+        /* Modal backdrop */
+        .modal-backdrop {
+            background: rgba(11, 18, 24, 0.6);
+        }
+
+        /* Fancy divider line */
+        .gold-line {
+            height: 1px;
+            background: linear-gradient(90deg, rgba(201, 166, 107, 0) 0%, rgba(201, 166, 107, 0.85) 50%, rgba(201, 166, 107, 0) 100%);
+        }
+
+        /* Lightbox placeholder (very small) */
+        .lightbox {
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(6px);
+        }
+
+        /* Responsive tweaks */
+        @media (max-width: 640px) {
+            .hero-bg {
+                background-attachment: scroll;
+                /* mobile-friendly */
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-ivory text-anthracite">
+
+
+
+    <!-- NAV -->
+    <nav class="max-w-7xl mx-auto px-6 py-6 flex items-center justify-between">
+        <div class="flex items-center gap-4">
+            <div class="font-serif text-xl text-midnight">Rally & Roam</div>
+    
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center gap-6 text-sm text-slate-600">
+                <a href="#experience" class="hover:text-[#D4AF37] transition">Experience</a>
+                <a href="#concierge" class="hover:text-[#D4AF37] transition">Concierge</a>
+                <a href="#memberships" class="hover:text-[#D4AF37] transition">Group Travel</a>
+                <a href="#gallery" class="hover:text-[#D4AF37] transition">Gallery</a>
+            </div>
+        </div>
+    
+        <div class="flex items-center gap-4">
+            <button id="bookTopBtn"
+                class="px-4 py-2 rounded-full border border-[#D4AF37] text-sm font-semibold hover:bg-[#D4AF37] hover:text-black transition">
+                Book
+            </button>
+    
+            <!-- Mobile Button -->
+            <button id="menuToggle" class="md:hidden text-midnight focus:outline-none">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path id="menuIcon" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
+    </nav>
+    
+    <!-- MOBILE MENU -->
+    <div id="mobileMenu"
+        class="fixed inset-0 bg-white/95 backdrop-blur-md z-40 hidden opacity-0 transform scale-95 transition-all duration-300 ease-out">
+    
+        <!-- Close Button -->
+        <button id="closeMenu" class="absolute top-6 right-6 text-midnight focus:outline-none">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M6 18L18 6M6 6l12 12" />
+            </svg>
+        </button>
+    
+        <!-- Mobile Menu Links -->
+        <div class="flex flex-col items-center justify-center h-full gap-8 text-xl font-serif text-midnight">
+            <a href="#experience" class="hover:text-[#D4AF37] transition">Experience</a>
+            <a href="#concierge" class="hover:text-[#D4AF37] transition">Concierge</a>
+            <a href="#memberships" class="hover:text-[#D4AF37] transition">Group Travel</a>
+            <a href="#gallery" class="hover:text-[#D4AF37] transition">Gallery</a>
+    
+            <button class="mt-4 px-6 py-3 rounded-full border border-[#D4AF37] text-sm font-semibold 
+                       hover:bg-[#D4AF37] hover:text-black transition shadow-[0_0_20px_rgba(212,175,55,0.25)]">
+                Book Your Experience
+            </button>
+        </div>
+    </div>
+    
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const closeMenu = document.getElementById('closeMenu');
+
+        function openMenu() {
+            mobileMenu.classList.remove('hidden');
+            setTimeout(() => {
+                mobileMenu.classList.remove('opacity-0', 'scale-95');
+            }, 10);
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMenuFunc() {
+            mobileMenu.classList.add('opacity-0', 'scale-95');
+            setTimeout(() => {
+                mobileMenu.classList.add('hidden');
+            }, 300);
+            document.body.style.overflow = '';
+        }
+
+        menuToggle.addEventListener('click', openMenu);
+        closeMenu.addEventListener('click', closeMenuFunc);
+    </script>
+
+
+    <!-- HERO -->
+    <header class="hero-bg min-h-[72vh] relative flex items-center"
+        aria-label="Cinematic hero image of luxury padel courts at sunset">
+        <div class="absolute inset-0 hero-overlay"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div class="pt-12 md:pt-24">
+                    <h1 class="font-serif text-4xl md:text-6xl text-ivory leading-tight drop-shadow-md">
+                        Where Prestige Meets Play.
+                    </h1>
+            
+                    <p class="mt-6 text-lg md:text-xl text-ivory/90 max-w-xl">
+                        An invitation to curated padel & racquet journeys — bespoke group travel, private club exchanges,
+                        and luxury concierge services for discerning travellers.
+                    </p>
+            
+                    <!-- Buttons: keep them in place for desktop -->
+                    <div class="hidden md:flex mt-8 flex-wrap gap-4">
+                        <button id="bookHeroBtn"
+                            class="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-midnight text-ivory font-semibold hover:shadow-lg transition">
+                            Book Your Experience
+                        </button>
+                        <a href="#memberships"
+                            class="inline-flex items-center gap-3 px-6 py-3 rounded-full border border-ivory text-ivory/90 hover:bg-ivory/10">
+                            Discover Membership
+                        </a>
+                    </div>
+            
+                    <div class="mt-6 text-ivory/80 text-sm">
+                        <span class="inline-block mr-4">By application only • Limited groups</span>
+                        <span class="hidden md:inline-block text-slate-200">
+                            • Partnerships with elite clubs & wellness venues
+                        </span>
+                    </div>
+                </div>
+            
+                <!-- Right column -->
+                <div class="">
+                    <!-- On mobile: buttons beside image -->
+                    <div class="flex md:hidden justify-center gap-4 mt-6">
+                        <button id="bookHeroBtnMobile"
+                            class="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-midnight text-ivory text-sm font-semibold hover:shadow-lg transition">
+                            Book Your Experience
+                        </button>
+                        <a href="#memberships"
+                            class="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-ivory text-ivory/90 text-sm hover:bg-ivory/10">
+                            Discover Membership
+                        </a>
+                    </div>
+                    <div class="rounded-2xl overflow-hidden shadow-xl mt-10">
+                        <img src="https://www.rockstaracademy.com/lib/images/news/What_Is_Pickleball.jpg"
+                            alt="Players on elegant padel court at sunset" class="w-full h-full object-cover">
+                    </div>
+            
+                 
+                </div>
+            </div>
+
+    
+
+        </div>
+    </header>
+
+    <!-- THE EXPERIENCE -->
+    <section id="experience" class="max-w-7xl mx-auto px-6 py-20">
+        <div class="grid md:grid-cols-2 gap-10 items-center">
+            <div>
+                <h2 class="font-serif text-3xl md:text-4xl text-midnight">Rally & Roam — more than a holiday.</h2>
+                <p class="mt-6 text-lg text-slate-700">Rally & Roam is a newly launched luxury travel brand for racquet
+                    sport enthusiasts who want more than just a holiday. They want connection, culture, and curated
+                    experiences. Our team brings over a decade of experience in luxury active travel with operators such
+                    as Backroads, Embark Beyond, and Golf Traveller.</p>
+
+                <div class="mt-8 grid sm:grid-cols-2 gap-6">
+                    <div class="bg-white/60 backdrop-blur-sm rounded-2xl p-6 border-l-4 border-[#C9A66B]">
+                        <h3 class="font-semibold text-midnight">Luxury Concierge Services</h3>
+                        <p class="mt-2 text-sm text-slate-600">Seamless logistics across accommodation, transport,
+                            dining and hosted activities — every detail handcrafted.</p>
+                    </div>
+                    <div class="bg-white/60 backdrop-blur-sm rounded-2xl p-6 border-l-4 border-emerald">
+                        <h3 class="font-semibold text-midnight">Authentic Cultural Immersion</h3>
+                        <p class="mt-2 text-sm text-slate-600">We collaborate with local communities so every journey
+                            feels genuine and rooted in place.</p>
+                    </div>
+                    <div class="bg-white/60 backdrop-blur-sm rounded-2xl p-6 border-l-4 border-[#C9A66B]">
+                        <h3 class="font-semibold text-midnight">Reciprocal Club Exchanges</h3>
+                        <p class="mt-2 text-sm text-slate-600">We connect clubs across borders, fostering lasting
+                            relationships and repeat travel.</p>
+                    </div>
+                    <div class="bg-white/60 backdrop-blur-sm rounded-2xl p-6 border-l-4 border-emerald">
+                        <h3 class="font-semibold text-midnight">Group & Club Travel</h3>
+                        <p class="mt-2 text-sm text-slate-600">Curated group journeys combining sport, culture and
+                            connection — designed for private clubs and teams.</p>
+                    </div>
+                </div>
+
+                <div class="mt-8">
+                    <a href="#concierge"
+                        class="inline-block px-6 py-3 rounded-full border border-midnight text-midnight font-semibold hover:bg-midnight/5">Learn
+                        about Concierge</a>
+                </div>
+            </div>
+
+
+
+            <div>
+                          
+                <div class="rounded-2xl overflow-hidden shadow-lg img-lift hidden md:block">
+                    <img src="https://passport-cdn.kiwicollection.com/blog/drive/uploads/2025/07/Cover-Pickleball-Vacations-Enchantment-Resort-2.jpg"
+                        alt="Private villa terrace and courts" class="w-full h-96 object-cover hidden md:block">
+                </div>
+
+                <div class="mt-6 text-sm text-slate-500">
+                    <strong>Hosted Experiences:</strong> Every package is personally hosted by Rally & Roam team members
+                    who co-create and deliver the experience alongside your team — private coaching, tournaments,
+                    wellness and cultural programming.
+                </div>
+            </div>
+
+          
+        </div>
+
+        <!-- ✅ Include Swiper CSS -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+        
+        <div class="md:hidden mt-10">
+            <!-- Swiper Container -->
+            <div class="swiper mySwiper">
+                <div class="swiper-wrapper">
+        
+                    <!-- Slide 1 -->
+                    <div class="swiper-slide">
+                        <div class="rounded-2xl overflow-hidden shadow-lg img-lift mt-10">
+                            <img src="https://jingdaily.com/_next/image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2Ff8lauh0h%2Fproduction%2Fe1d1fc36c1cd8e1d4609df41d3bd0e9d63d2aa29-1280x720.jpg%3Fq%3D90%26fit%3Dmax%26auto%3Dformat&w=3840&q=90"
+                                alt="Private villa terrace and courts" class="w-full h-96 object-cover">
+                        </div>
+                        <div class="mt-4 text-sm text-slate-500 px-2">
+                            <strong class="text-lg">Hosted Experiences:</strong> Every package is personally hosted by Rally & Roam team members
+                            who co-create and deliver the experience alongside your team — private coaching, tournaments,
+                            wellness and cultural programming.
+                        </div>
+                    </div>
+        
+                    <!-- Slide 2 -->
+                    <div class="swiper-slide">
+                        <div class="rounded-2xl overflow-hidden shadow-lg img-lift">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWD0S8-U5_7Zlw3N6NJ48pcB_Fv-BieaPa1Q&s"
+                                alt="Luxury resort tennis court" class="w-full h-96 object-cover">
+                        </div>
+                        <div class="mt-4 text-sm text-slate-500 px-2">
+                            <strong>Elite Clubs:</strong> Play at exclusive venues across Europe and South Africa, curated for
+                            discerning members.
+                        </div>
+                    </div>
+        
+                    <!-- Slide 3 (optional) -->
+                    <div class="swiper-slide">
+                        <div class="rounded-2xl overflow-hidden shadow-lg img-lift">
+                            <img src="https://cdn2.tuoitre.vn/thumb_w/480/471584752817336320/2025/6/25/4e81b7cce0947dcd12d6d4032ceb0b53a7252461-17508497652791504444863.jpg" alt="Padel court at sunset"
+                                class="w-full h-96 object-cover">
+                        </div>
+                        <div class="mt-4 text-sm text-slate-500 px-2">
+                            <strong>Private Retreats:</strong> Combine wellness, sport, and leisure at handpicked luxury venues
+                            designed for balance and rejuvenation.
+                        </div>
+                    </div>
+                </div>
+        
+                <!-- Pagination Dots -->
+                <div class="swiper-pagination mt-4"></div>
+            </div>
+        </div>
+        
+
+        
+        <!-- ✅ Swiper JS -->
+        <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+        
+        <script>
+            document.addEventListener("DOMContentLoaded", () => {
+                new Swiper(".mySwiper", {
+                    slidesPerView: 1,
+                    spaceBetween: 20,
+                    loop: true,
+                    pagination: {
+                        el: ".swiper-pagination",
+                        clickable: true,
+                    },
+                    autoplay: {
+                        delay: 1000, // 4 seconds
+                        disableOnInteraction: false, // keeps autoplay running after user swipes
+                    },
+                    speed: 800, // smooth transition
+                });
+            });
+        </script>
+
+
+    </section>
+
+
+
+    <!-- MEMBERSHIPS / GROUP FOCUS -->
+    <section id="memberships" class="max-w-7xl mx-auto px-6 py-20">
+        <h2 class="font-serif text-3xl text-midnight">Group & Club Travel Focus</h2>
+        <p class="mt-3 text-slate-600 max-w-2xl">We specialise in curated, hosted group journeys — not off-the-shelf
+            family holidays. Our focus is premium travellers from the UK and USA seeking bespoke hosted experiences.</p>
+
+        <div class="mt-8 grid md:grid-cols-3 gap-6">
+            <div class="rounded-2xl p-6 bg-white/70 border shadow-sm">
+                <h3 class="text-lg font-semibold">Club Exchange • Invitation</h3>
+                <p class="mt-2 text-sm text-slate-600">Coordinate reciprocal exchanges with partner clubs, private
+                    socials and guest coaching.</p>
+                <div class="mt-4">
+                    <button class="px-4 py-2 rounded-full border border-[#C9A66B]">Request Invitation</button>
+                </div>
+            </div>
+            <div class="rounded-2xl p-6 bg-white/70 border shadow-sm">
+                <h3 class="text-lg font-semibold">Bespoke Retreat • Patron</h3>
+                <p class="mt-2 text-sm text-slate-600">Fully curated retreat — accommodation, private coaching,
+                    wellness, dining and logistics.</p>
+                <div class="mt-4">
+                    <button class="px-4 py-2 rounded-full border border-midnight">Enquire</button>
+                </div>
+            </div>
+            <div class="rounded-2xl p-6 bg-white/70 border shadow-sm">
+                <h3 class="text-lg font-semibold">Founding Partnerships</h3>
+                <p class="mt-2 text-sm text-slate-600">Custom partnership programs, annual tournamets, and club-to-club
+                    exchanges.</p>
+                <div class="mt-4">
+                    <button class="px-4 py-2 rounded-full border border-emerald text-emerald">Partner with Us</button>
+                </div>
+            </div>
+        </div>
+
+        <img class="w-full   rounded-xl img-lift mt-10"
+            src="https://vibegetaways.com/wp-content/uploads/2023/04/VibeGetaways-pickleball-vacations-1024x492.webp"
+            alt="Padel court sunset">
+    </section>
+
+    <!-- ------------------------------
+           2) EVENTS & TOURNAMENTS
+           ------------------------------ -->
+    <section id="events" class="bg-ivory/95 py-20">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="font-serif text-3xl text-midnight">Events & Tournaments</h2>
+            <p class="mt-3 text-slate-600 max-w-2xl">Private tournaments, invitational weekends and bespoke club events.
+                View upcoming dates or request a private tournament at your venue.</p>
+                <button class="mt-5 px-8 py-3 font-semibold tracking-wide bg-[#0C1C3A] text-white rounded-full
+                border border-[#D4AF37]
+                hover:bg-[#D4AF37] hover:text-black transition-all duration-300 ease-out
+                shadow-[0_4px_25px_rgba(0,0,0,0.35)]">
+                    View All upcoming tournaments
+                </button>
+    
+            <div class="mt-8 grid md:grid-cols-3 gap-6">
+                <!-- Event card -->
+                <article class="rounded-2xl p-6 bg-white/80 border shadow-sm">
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <div class="text-xs text-slate-500">May 14–17, 2026 • Portugal</div>
+                            <h3 class="font-semibold text-lg mt-3">Rally & Roam Invitational</h3>
+                            <p class="mt-2 text-sm text-slate-600">A boutique four-day tournament pairing double matches
+                                with private dinners and cultural excursions.</p>
+                        </div>
+                        <div class="ml-4">
+                            <button class="px-3 py-2 rounded-full border">Details</button>
+                        </div>
+                    </div>
+                </article>
+    
+                <article class="rounded-2xl p-6 bg-white/80 border shadow-sm">
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <div class="text-xs text-slate-500">Jun 21–25, 2026 • Mallorca</div>
+                            <h3 class="font-semibold text-lg mt-3">Sunset Club Exchange</h3>
+                            <p class="mt-2 text-sm text-slate-600">Club-to-club exchange with reciprocal play, wellness
+                                mornings and team dinners.</p>
+                        </div>
+                        <div class="ml-4">
+                            <button class="px-3 py-2 rounded-full border">Details</button>
+                        </div>
+                    </div>
+                </article>
+    
+                <article class="rounded-2xl p-6 bg-white/80 border shadow-sm">
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <div class="text-xs text-slate-500">Sep 10–13, 2026 • Japan</div>
+                            <h3 class="font-semibold text-lg mt-3">Cultural Courts Retreat</h3>
+                            <p class="mt-2 text-sm text-slate-600">A curated program pairing padel clinics with cultural
+                                visits and local artisan experiences.</p>
+                        </div>
+                        <div class="ml-4">
+                            <button class="px-3 py-2 rounded-full border">Details</button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+    
+            <!-- Simple month calendar / CTA -->
+            <div class="mt-10 grid md:grid-cols-2 gap-8 items-center">
+                <div class="rounded-2xl p-6 bg-white/80 border shadow-sm">
+                    <h4 class="font-semibold">Next dates</h4>
+                    <div class="mt-4 grid grid-cols-3 gap-2 text-sm text-midnight">
+                        <div class="p-3 rounded-lg border text-center">May<br><span class="font-semibold">14</span></div>
+                        <div class="p-3 rounded-lg border text-center">Jun<br><span class="font-semibold">21</span></div>
+                        <div class="p-3 rounded-lg border text-center">Sep<br><span class="font-semibold">10</span></div>
+                    </div>
+                    <div class="mt-6">
+                        <a href="#booking" class="px-5 py-3 rounded-full bg-midnight text-ivory">Request Event Proposal</a>
+                    </div>
+                </div>
+    
+                <div class="text-sm text-slate-600">
+                    <strong>Private tournaments:</strong> We design single-day and multi-day tournament formats, award
+                    ceremonies, and private socials. All events are hosted by Rally & Roam personnel and coordinated with
+                    partner clubs — contact us to design a format that suits your club culture.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" class="bg-ivory/90 py-14">
+        <div class="max-w-7xl mx-auto px-6">
+    <div class="flex items-center justify-between">
+        <h2 class="font-serif text-3xl text-midnight">Gallery</h2>
+        <button class="px-8 py-3 font-semibold tracking-wide border border-[#D4AF37] text-[#D4AF37] rounded-full 
+        hover:bg-[#D4AF37] hover:text-black transition-all duration-300 ease-out shadow-[0_0_20px_rgba(212,175,55,0.25)]">
+            View Gallery →
+        </button>
+    </div>
+
+        
+
+
+
+            <p class="mt-3 text-slate-600">A curated selection of courts, travel moments and hosted experiences.</p>
+
+            <div class="mt-6 grid grid-cols-2 md:grid-cols-4 gap-4">
+                <img class="w-full h-44 object-cover rounded-xl img-lift"
+                    src="https://cdn.aarp.net/content/dam/aarpe/en/home/travel/vacation-ideas/family/pickleball-trips/_jcr_content/root/container_main/container_body_main/container_travel_main_body/container_travel_body/container_body2/container_body_cf/body_two_cf_one/par0/articlecontentfragme/cfimage.coreimg.50.932.jpeg/content/dam/aarp/travel/destinations/2023/12/1140-pickleball-players-turtle-bay-hawaii.jpg"
+                    alt="Padel court sunset">
+                <img class="w-full h-44 object-cover rounded-xl img-lift"
+                    src="https://static.nike.com/a/images/f_auto/dpr_3.0,cs_srgb/w_363,c_limit/f36374ce-9ff9-427b-a335-9b3da9f61150/what-is-pickleball-and-how-do-you-play-it.jpg"
+                    alt="Private villa terrace">
+                <img class="w-full h-44 object-cover rounded-xl img-lift"
+                    src="https://www.utrsports.net/cdn/shop/articles/Pickleball-top-fold-1280_x_630_57ed4b58-401e-48bf-986e-97ca20378dbf.png?v=1752608951&width=1100"
+                    alt="Group playing tennis">
+                <img class="w-full h-44 object-cover rounded-xl img-lift"
+                    src="https://jingdaily.com/_next/image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2Ff8lauh0h%2Fproduction%2Fe1d1fc36c1cd8e1d4609df41d3bd0e9d63d2aa29-1280x720.jpg%3Fq%3D90%26fit%3Dmax%26auto%3Dformat&w=3840&q=90"
+                    alt="Gourmet dinner setting">
+            </div>
+
+        </div>
+    </section>
+
+    
+
+
+    <!-- BOOKING MODAL (two-step) -->
+    <div id="bookingModal" class="hidden fixed inset-0 z-50 flex items-center justify-center">
+        <div class="absolute inset-0 modal-backdrop"></div>
+        <div class="relative max-w-3xl w-full mx-4 bg-ivory rounded-2xl shadow-2xl overflow-hidden">
+            <div class="flex items-center justify-between px-6 py-4 border-b">
+                <div>
+                    <h3 class="font-serif text-xl">Request a Bespoke Proposal</h3>
+                    <div class="text-xs text-slate-500">Two quick steps — we’ll follow up to co-create your itinerary.
+                    </div>
+                </div>
+                <button id="closeModal" class="text-slate-600 px-3 py-2">✕</button>
+            </div>
+
+            <form id="bookingForm" class="p-6 space-y-6">
+                <div class="flex items-center gap-4">
+                    <div class="flex-1">
+                        <label class="block text-xs text-slate-600">Select enquiry</label>
+                        <div class="mt-2 flex gap-3">
+                            <label class="flex-1 p-3 rounded-lg border cursor-pointer">
+                                <input type="radio" name="type" value="membership" checked class="mr-3"><span
+                                    class="font-semibold">Membership Inquiry</span>
+                                <div class="text-xs text-slate-500">Club exchange, invitations</div>
+                            </label>
+                            <label class="flex-1 p-3 rounded-lg border cursor-pointer">
+                                <input type="radio" name="type" value="travel" class="mr-3"><span
+                                    class="font-semibold">Travel Experience</span>
+                                <div class="text-xs text-slate-500">Retreats, hosted journeys</div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step containers -->
+                <div id="step1" class="space-y-4">
+                    <div>
+                        <label class="block text-sm text-slate-600">Preferred dates / range</label>
+                        <input type="text" name="dates" placeholder="e.g. 12–18 May 2026 or Flexible"
+                            class="mt-2 w-full rounded-lg border px-4 py-3">
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm text-slate-600">Group size</label>
+                            <input type="number" name="groupSize" min="2" placeholder="Number of travellers"
+                                class="mt-2 w-full rounded-lg border px-4 py-3">
+                        </div>
+                        <div>
+                            <label class="block text-sm text-slate-600">Home market</label>
+                            <select name="market" class="mt-2 w-full rounded-lg border px-4 py-3">
+                                <option>United Kingdom</option>
+                                <option>United States</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm text-slate-600">Primary contact</label>
+                        <input type="text" name="name" placeholder="Full name"
+                            class="mt-2 w-full rounded-lg border px-4 py-3">
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm text-slate-600">Email</label>
+                            <input type="email" name="email" placeholder="you@company.com"
+                                class="mt-2 w-full rounded-lg border px-4 py-3">
+                        </div>
+                        <div>
+                            <label class="block text-sm text-slate-600">Phone</label>
+                            <input type="tel" name="phone" placeholder="+44 / +1 ..."
+                                class="mt-2 w-full rounded-lg border px-4 py-3">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm text-slate-600">Short brief / preferences</label>
+                        <textarea name="brief" rows="3" placeholder="Tell us about your club, goals, and any must-haves"
+                            class="mt-2 w-full rounded-lg border px-4 py-3"></textarea>
+                        <div class="text-xs text-slate-400 mt-1">Optional: upload a sample itinerary or group list (max
+                            8MB)</div>
+                        <input type="file" name="attachment" class="mt-2">
+                    </div>
+                </div>
+
+                <div id="step2" class="hidden space-y-4">
+                    <div>
+                        <label class="block text-sm text-slate-600">Preferences (coaching / wellness / dining)</label>
+                        <input type="text" name="preferences" placeholder="e.g. private coach, yoga, gourmet dining"
+                            class="mt-2 w-full rounded-lg border px-4 py-3">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm text-slate-600">Budget guidance (optional)</label>
+                        <input type="text" name="budget" placeholder="Estimated budget per person / overall"
+                            class="mt-2 w-full rounded-lg border px-4 py-3">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm text-slate-600">Would you like an immediate consultation
+                            call?</label>
+                        <div class="mt-2 flex items-center gap-3">
+                            <label class="flex items-center gap-2"><input type="radio" name="call" value="yes">
+                                Yes</label>
+                            <label class="flex items-center gap-2"><input type="radio" name="call" value="no" checked>
+                                No</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Buttons -->
+                <div class="flex items-center justify-between">
+                    <div class="text-sm text-slate-500" id="stepLabel">Step 1 of 2</div>
+                    <div class="flex gap-3">
+                        <button type="button" id="prevBtn" class="px-4 py-2 rounded-lg border hidden">Back</button>
+                        <button type="button" id="nextBtn"
+                            class="px-4 py-2 rounded-lg border border-midnight">Next</button>
+                        <button type="submit" id="submitBtn"
+                            class="px-4 py-2 rounded-lg bg-midnight text-ivory hidden">Request Quote</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Small JS for modal + two-step form -->
+    <script>
+        document.getElementById('yr').textContent = new Date().getFullYear();
+
+        const modal = document.getElementById('bookingModal');
+        const openBtns = [document.getElementById('bookTopBtn'), document.getElementById('bookHeroBtn'), document.getElementById('openBooking')];
+        openBtns.forEach(b => b && b.addEventListener('click', () => modal.classList.remove('hidden')));
+
+        document.getElementById('closeModal').addEventListener('click', () => modal.classList.add('hidden'));
+        // Close when clicking backdrop
+        modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.add('hidden'); });
+
+        // Two-step form logic
+        const step1 = document.getElementById('step1');
+        const step2 = document.getElementById('step2');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const submitBtn = document.getElementById('submitBtn');
+        const stepLabel = document.getElementById('stepLabel');
+        let step = 1;
+
+        function showStep(n) {
+            step = n;
+            step1.classList.toggle('hidden', n !== 1);
+            step2.classList.toggle('hidden', n !== 2);
+            prevBtn.classList.toggle('hidden', n === 1);
+            nextBtn.classList.toggle('hidden', n === 2);
+            submitBtn.classList.toggle('hidden', n !== 2);
+            stepLabel.textContent = `Step ${n} of 2`;
+        }
+
+        nextBtn.addEventListener('click', () => {
+            // Minimal validation for step 1: at least name and email
+            const name = document.querySelector('input[name="name"]').value.trim();
+            const email = document.querySelector('input[name="email"]').value.trim();
+            if (!name || !email) {
+                alert('Please provide a primary contact name and email before continuing.');
+                return;
+            }
+            showStep(2);
+        });
+
+        prevBtn.addEventListener('click', () => showStep(1));
+
+        document.getElementById('bookingForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            // Simulate submission
+            const form = new FormData(e.target);
+            // For prototype – just log and show confirmation
+            console.log('Booking enquiry:', Object.fromEntries(form.entries()));
+            modal.classList.add('hidden');
+            alert('Thank you — your enquiry has been received. A Rally & Roam host will contact you within 48 hours.');
+            e.target.reset();
+            showStep(1);
+        });
+    </script>
+
+    <!-- PART 2 - Add after the Gallery section in index.html -->
+    
+    <!-- ------------------------------
+       1) MEMBERSHIP COMPARISON
+       ------------------------------ -->
+   <!--  <section id="membership-compare" class="max-w-7xl mx-auto px-6 py-20">
+        <h2 class="font-serif text-3xl text-midnight">Membership & Privileges</h2>
+        <p class="mt-3 text-slate-600 max-w-2xl">Private access, bespoke tournaments, reciprocal club exchanges and curated
+            travel perks — invite-only membership tiers crafted for teams and patrons.</p>
+    
+        <div class="mt-8 grid md:grid-cols-3 gap-6">
+            <!-- 
+            <article class="rounded-2xl p-6 bg-white/80 border shadow-sm">
+                <h3 class="text-xl font-semibold">Invitation</h3>
+                <p class="mt-2 text-sm text-slate-600">Ideal for club captains and small groups — access to exchanges and
+                    hosted socials.</p>
+                <ul class="mt-4 text-sm text-slate-600 space-y-1">
+                    <li>• Club exchange access</li>
+                    <li>• Guest slots at hosted events</li>
+                    <li>• Priority concierge enquiry</li>
+                </ul>
+                <div class="mt-6 flex justify-between items-center">
+                    <button class="px-4 py-2 rounded-full border border-midnight text-midnight" data-tier="Invitation"
+                        data-open-tier-modal>Request Invitation</button>
+                    <button class="text-xs underline text-slate-500" data-open-tier-modal
+                        data-tier="Invitation">More</button>
+                </div>
+            </article>
+    
+    
+            <article class="rounded-2xl p-6 bg-white/80 border shadow-sm">
+                <h3 class="text-xl font-semibold">Patron</h3>
+                <p class="mt-2 text-sm text-slate-600">Fully hosted retreats and bespoke group programming with elevated
+                    perks.</p>
+                <ul class="mt-4 text-sm text-slate-600 space-y-1">
+                    <li>• Bespoke retreat curation</li>
+                    <li>• Coach pairing & wellness</li>
+                    <li>• Exclusive partner rates</li>
+                </ul>
+                <div class="mt-6 flex justify-between items-center">
+                    <button class="px-4 py-2 rounded-full border border-[#C9A66B] text-[#C9A66B]" data-tier="Patron"
+                        data-open-tier-modal>Enquire</button>
+                    <button class="text-xs underline text-slate-500" data-open-tier-modal data-tier="Patron">More</button>
+                </div>
+            </article>
+    
+        
+            <article class="rounded-2xl p-6 bg-white/80 border shadow-sm">
+                <h3 class="text-xl font-semibold">Founding</h3>
+                <p class="mt-2 text-sm text-slate-600">Annual partnerships, private tournament programs and VIP club
+                    exchanges.</p>
+                <ul class="mt-4 text-sm text-slate-600 space-y-1">
+                    <li>• Branded tournaments</li>
+                    <li>• Annual reciprocal program</li>
+                    <li>• Dedicated partnership manager</li>
+                </ul>
+                <div class="mt-6 flex justify-between items-center">
+                    <button class="px-4 py-2 rounded-full border border-emerald text-emerald" data-tier="Founding"
+                        data-open-tier-modal>Partner</button>
+                    <button class="text-xs underline text-slate-500" data-open-tier-modal data-tier="Founding">More</button>
+                </div>
+            </article>
+        </div>
+    
+  
+        <div id="tierModal" class="hidden fixed inset-0 z-60 flex items-start justify-center py-20">
+            <div class="absolute inset-0 modal-backdrop"></div>
+            <div class="relative max-w-2xl w-full bg-ivory rounded-2xl shadow-2xl overflow-hidden">
+                <div class="flex items-center justify-between p-6 border-b">
+                    <div>
+                        <h3 id="tierModalTitle" class="font-serif text-2xl text-midnight">Tier</h3>
+                        <div class="text-xs text-slate-500" id="tierModalSub">Details</div>
+                    </div>
+                    <button id="closeTier" class="text-slate-600 px-3 py-2">✕</button>
+                </div>
+                <div class="p-6">
+                    <p id="tierModalBody" class="text-slate-600">Full perks and contact CTA here.</p>
+                    <div class="mt-6 flex gap-3">
+                        <a href="#booking" class="px-5 py-3 rounded-full bg-midnight text-ivory">Request Invitation</a>
+                        <a href="mailto:hello@rallyandroam.com" class="px-5 py-3 rounded-full border">Contact Us</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+     -->
+    <!-- ------------------------------
+       2) EVENTS & TOURNAMENTS
+       ------------------------------ -->
+  
+    <!-- ------------------------------
+       3) HOSTS & ONSITE TEAM
+       ------------------------------ -->
+    <section id="hosts" class="max-w-7xl mx-auto px-6 py-20">
+        <h2 class="font-serif text-3xl text-midnight">Hosts & Onsite Concierge</h2>
+        <p class="mt-3 text-slate-600 max-w-2xl">Every journey is led by an experienced Rally & Roam Host — hospitality
+            professionals with sport operations and luxury travel backgrounds.</p>
+    
+        <div class="mt-8 grid md:grid-cols-3 gap-6">
+            <!-- Host -->
+            <figure class="rounded-2xl p-6 bg-white/80 border shadow-sm text-center">
+                <img class="mx-auto h-28 w-28 object-cover rounded-full border-2 border-[#C9A66B]"
+                    src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=400&auto=format&fit=crop"
+                    alt="Host photo">
+                <figcaption class="mt-4">
+                    <div class="font-semibold">Alex Morgan</div>
+                    <div class="text-xs text-slate-500">Lead Host & Tournament Director</div>
+                    <p class="mt-3 text-sm text-slate-600">10+ years in active travel operations and event curation with
+                        premium operator experience.</p>
+                </figcaption>
+            </figure>
+    
+            <figure class="rounded-2xl p-6 bg-white/80 border shadow-sm text-center">
+                <img class="mx-auto h-28 w-28 object-cover rounded-full border-2 border-emerald"
+                    src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=400&auto=format&fit=crop"
+                    alt="Host photo">
+                <figcaption class="mt-4">
+                    <div class="font-semibold">Priya Desai</div>
+                    <div class="text-xs text-slate-500">Hospitality & Logistics</div>
+                    <p class="mt-3 text-sm text-slate-600">On-the-ground coordination and private concierge expertise across
+                        Europe and Asia.</p>
+                </figcaption>
+            </figure>
+    
+            <figure class="rounded-2xl p-6 bg-white/80 border shadow-sm text-center">
+                <img class="mx-auto h-28 w-28 object-cover rounded-full border-2 border-midnight"
+                    src="https://images.unsplash.com/photo-1545996124-46b8b72c6b71?q=80&w=400&auto=format&fit=crop"
+                    alt="Host photo">
+                <figcaption class="mt-4">
+                    <div class="font-semibold">Marco Rojas</div>
+                    <div class="text-xs text-slate-500">Partnerships & Venues</div>
+                    <p class="mt-3 text-sm text-slate-600">Specialist in club partnerships and venue sourcing, with
+                        hospitality and sports management background.</p>
+                </figcaption>
+            </figure>
+        </div>
+    </section>
+    
+    <!-- ------------------------------
+       4) TESTIMONIALS (carousel)
+
+    
+    <!-- ------------------------------
+       5) VENUES & PARTNERS
+       ------------------------------ -->
+    <section id="partners" class="max-w-7xl mx-auto px-6 py-20">
+        <h2 class="font-serif text-3xl text-midnight">Venues & Partners</h2>
+        <p class="mt-3 text-slate-600 max-w-2xl">We partner with hand-selected clubs, villas, wellness providers and private
+            aviation partners. Reciprocal relationships create long-term value for clubs and members.</p>
+    
+        <div class="mt-8 flex gap-4 items-center overflow-x-auto py-4">
+            <!-- partner logo placeholders -->
+            <div class="min-w-[160px] h-20 flex items-center justify-center bg-white/80 border rounded-lg shadow-sm px-4">
+                Partner A</div>
+            <div class="min-w-[160px] h-20 flex items-center justify-center bg-white/80 border rounded-lg shadow-sm px-4">
+                Partner B</div>
+            <div class="min-w-[160px] h-20 flex items-center justify-center bg-white/80 border rounded-lg shadow-sm px-4">
+                Partner C</div>
+            <div class="min-w-[160px] h-20 flex items-center justify-center bg-white/80 border rounded-lg shadow-sm px-4">
+                Partner D</div>
+            <div class="min-w-[160px] h-20 flex items-center justify-center bg-white/80 border rounded-lg shadow-sm px-4">
+                Partner E</div>
+        </div>
+   
+    </section>
+    
+
+    <footer class="bg-midnight text-white pt-16 pb-10 px-6 md:px-20">
+    
+        <!-- Gold Divider -->
+        <div class="w-full h-px bg-[#D4AF37]/40 mb-12"></div>
+    
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
+    
+            <!-- Brand Column -->
+            <div>
+                <h3 class="font-serif text-xl mb-4 text-[#D4AF37]">Rally & Roam</h3>
+                <p class="text-sm leading-relaxed text-gray-300">
+                    Luxury racquet sport travel & private concierge experiences.
+                </p>
+            </div>
+    
+            <!-- Quick Links -->
+            <div>
+                <h4 class="font-serif text-lg mb-4">Explore</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#" class="hover:text-[#D4AF37] transition-colors">The Experience</a></li>
+                    <li><a href="#" class="hover:text-[#D4AF37] transition-colors">Membership</a></li>
+                    <li><a href="#" class="hover:text-[#D4AF37] transition-colors">Concierge Travel</a></li>
+                    <li><a href="#" class="hover:text-[#D4AF37] transition-colors">Gallery</a></li>
+                </ul>
+            </div>
+    
+            <!-- Contact Info -->
+            <div>
+                <h4 class="font-serif text-lg mb-4">Contact</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><span class="text-gray-300">info@rallyandroam.com</span></li>
+                    <li><span class="text-gray-300">London, UK · New York, USA</span></li>
+                </ul>
+            </div>
+    
+            <!-- Newsletter / CTA -->
+            <div>
+                <h4 class="font-serif text-lg mb-4">Stay Connected</h4>
+                <p class="text-sm text-gray-300 mb-4">Private invites only.</p>
+                <button class="px-6 py-3 border border-[#D4AF37] text-[#D4AF37] rounded-full text-sm font-semibold 
+                           hover:bg-[#D4AF37] hover:text-black transition-all duration-300 ease-out 
+                           shadow-[0_0_20px_rgba(212,175,55,0.25)]">
+                    Request Invite →
+                </button>
+            </div>
+    
+        </div>
+    
+        <!-- Gold Divider -->
+        <div class="w-full h-px bg-[#D4AF37]/40 mt-14 mb-6"></div>
+    
+        <!-- Bottom Bar -->
+        <div class="flex flex-col md:flex-row justify-between items-center text-xs text-gray-400 gap-3">
+            <p>© 2025 Rally & Roam. All Rights Reserved.</p>
+            <ul class="flex gap-6">
+                <li><a href="#" class="hover:text-[#D4AF37] transition-colors">Privacy Policy</a></li>
+                <li><a href="#" class="hover:text-[#D4AF37] transition-colors">Terms & Conditions</a></li>
+            </ul>
+        </div>
+    
+    </footer>
+
+    <!-- ------------------------------
+      ADDITIONAL JS (append to end of body; keep alongside prior script)
+      ------------------------------ -->
+    <script>
+        /* Tier modal */
+        const tierBtns = document.querySelectorAll('[data-open-tier-modal]');
+        const tierModal = document.getElementById('tierModal');
+        const tierTitle = document.getElementById('tierModalTitle');
+        const tierSub = document.getElementById('tierModalSub');
+        const tierBody = document.getElementById('tierModalBody');
+        tierBtns.forEach(btn => btn.addEventListener('click', (e) => {
+            const tier = e.currentTarget.dataset.tier || 'Tier';
+            tierTitle.textContent = tier;
+            tierSub.textContent = `${tier} • By enquiry`;
+            // Use a switch for bespoke content
+            const bodies = {
+                'Invitation': 'Access-level: club exchange, guest places, concierge priority. Application assessed by membership committee.',
+                'Patron': 'Patron perks include retreat curation, coach pairing, private dining and partner benefits.',
+                'Founding': 'Founding partners receive annual reciprocal rights, tournament programming and a dedicated partnerships manager.'
+            };
+            tierBody.textContent = bodies[tier] || 'Request details and a member of our team will follow up.';
+            tierModal.classList.remove('hidden');
+        }));
+        document.getElementById('closeTier').addEventListener('click', () => tierModal.classList.add('hidden'));
+        tierModal.addEventListener('click', (e) => { if (e.target === tierModal) tierModal.classList.add('hidden'); });
+
+        /* Testimonials carousel (simple) */
+        const track = document.getElementById('testimonialTrack');
+        const prevTest = document.getElementById('prevTest');
+        const nextTest = document.getElementById('nextTest');
+        const testIndicator = document.getElementById('testIndicator');
+        let tIndex = 0;
+        const tCount = track.children.length;
+        function showTest(i) {
+            tIndex = (i + tCount) % tCount;
+            track.style.transform = `translateX(-${tIndex * 100}%)`;
+            testIndicator.textContent = `${tIndex + 1} / ${tCount}`;
+        }
+        prevTest.addEventListener('click', () => showTest(tIndex - 1));
+        nextTest.addEventListener('click', () => showTest(tIndex + 1));
+        // keyboard nav for testimonials
+        document.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') showTest(tIndex - 1); if (e.key === 'ArrowRight') showTest(tIndex + 1); });
+
+        /* Lightbox logic for gallery images */
+        const galleryImgs = document.querySelectorAll('#gallery img');
+        const lightbox = document.getElementById('lightbox');
+        const lbImg = document.getElementById('lightboxImg');
+        const lbMeta = document.getElementById('lightboxMeta');
+        const prevLight = document.getElementById('prevLight');
+        const nextLight = document.getElementById('nextLight');
+        const lbClose = document.getElementById('closeLightbox');
+
+        let gallery = Array.from(galleryImgs);
+        let current = 0;
+        function openLightbox(i) {
+            current = i;
+            const node = gallery[current];
+            lbImg.src = node.src.replace('&q=80&w=800', '&q=90&w=1400'); // quick attempt to show larger size (replace as needed)
+            lbImg.alt = node.alt || '';
+            lbMeta.textContent = node.alt || 'Rally & Roam image';
+            lightbox.classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; // prevent background scroll
+        }
+        function closeLightbox() {
+            lightbox.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+        gallery.forEach((img, idx) => img.addEventListener('click', () => openLightbox(idx)));
+        prevLight.addEventListener('click', () => openLightbox((current - 1 + gallery.length) % gallery.length));
+        nextLight.addEventListener('click', () => openLightbox((current + 1) % gallery.length));
+        lbClose.addEventListener('click', closeLightbox);
+        document.querySelectorAll('[data-close-lightbox]').forEach(n => n.addEventListener('click', closeLightbox));
+        document.addEventListener('keydown', (e) => {
+            if (lightbox.classList.contains('hidden')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') prevLight.click();
+            if (e.key === 'ArrowRight') nextLight.click();
+        });
+
+        /* Respect reduced motion */
+        const prefersReduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReduce) {
+            document.documentElement.classList.add('reduced-motion');
+        }
+    </script>
+
+</body>
+
+<!-- Chat Button -->
+<div id="chat-button" class="fixed bottom-6 right-6 z-50">
+    <button
+        class="bg-yellow-700 hover:bg-yellow-800 text-white w-14 h-14 rounded-full shadow-lg flex items-center justify-center transition-all duration-300">
+        💬
+    </button>
+</div>
+
+<!-- Chat Modal -->
+<div id="chat-modal"
+    class="fixed bottom-24 right-6 w-80 bg-white rounded-2xl shadow-2xl border border-gray-200 overflow-hidden hidden z-50">
+    <div class="bg-[#0a0a0a] text-white px-4 py-3 flex justify-between items-center">
+        <h3 class="font-semibold text-lg">Rally & Roam Concierge</h3>
+        <button id="close-chat" class="text-gray-400 hover:text-white text-xl">&times;</button>
+    </div>
+
+    <div id="chat-content" class="p-4 h-64 overflow-y-auto bg-[#fdfcf9] text-gray-800 text-sm space-y-2">
+        <div class="bg-gray-100 p-3 rounded-xl w-5/6">Welcome 👋 — how can we assist you today?</div>
+    </div>
+
+    <form id="chat-form" class="flex border-t border-gray-200">
+        <input id="chat-input" type="text" placeholder="Type a message..."
+            class="flex-grow p-3 text-sm focus:outline-none" />
+        <button type="submit" class="px-4 bg-yellow-700 text-white font-medium">Send</button>
+    </form>
+</div>
+
+<!-- Chat Script -->
+<script>
+    const chatButton = document.getElementById('chat-button');
+    const chatModal = document.getElementById('chat-modal');
+    const closeChat = document.getElementById('close-chat');
+    const chatForm = document.getElementById('chat-form');
+    const chatInput = document.getElementById('chat-input');
+    const chatContent = document.getElementById('chat-content');
+
+    chatButton.addEventListener('click', () => {
+        chatModal.classList.toggle('hidden');
+    });
+
+    closeChat.addEventListener('click', () => {
+        chatModal.classList.add('hidden');
+    });
+
+    chatForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const message = chatInput.value.trim();
+        if (message) {
+            const userMsg = document.createElement('div');
+            userMsg.classList = 'bg-yellow-100 p-3 rounded-xl self-end text-right ml-auto w-5/6';
+            userMsg.textContent = message;
+            chatContent.appendChild(userMsg);
+            chatInput.value = '';
+            chatContent.scrollTop = chatContent.scrollHeight;
+
+            // Simulated Concierge Response
+            setTimeout(() => {
+                const botMsg = document.createElement('div');
+                botMsg.classList = 'bg-gray-100 p-3 rounded-xl w-5/6';
+                botMsg.textContent = 'Thank you — our concierge will get back to you shortly ✨';
+                chatContent.appendChild(botMsg);
+                chatContent.scrollTop = chatContent.scrollHeight;
+            }, 1000);
+        }
+    });
+</script>
+
+
+</html>

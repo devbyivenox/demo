@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book Your Experience | Rally & Roam</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #1B1F23;
+            background-color: #F6F4F1;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .gold-line {
+            height: 1px;
+            background: linear-gradient(to right, transparent, #C9A66B, transparent);
+        }
+
+        .fade-in {
+            animation: fadeIn 0.9s ease-in-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        input,
+        select,
+        textarea {
+            background-color: #fff;
+        }
+    </style>
+</head>
+
+<body class="antialiased">
+
+    <!-- Hero Section -->
+    <section class="relative min-h-[70vh] flex items-center justify-center bg-center bg-cover"
+        style="background-image: url('images/luxury-padel-sunset.jpg');">
+        <div class="absolute inset-0 bg-gradient-to-b from-black/50 to-black/70"></div>
+        <div class="relative z-10 text-center text-white px-6">
+            <h1 class="text-4xl md:text-6xl font-semibold mb-4 fade-in">Book Your Experience</h1>
+            <p class="max-w-2xl mx-auto text-lg text-white/90 fade-in">Begin your bespoke journey with Rally & Roam.
+                Whether you’re enquiring about membership or a hosted travel experience, our team will personally curate
+                every detail.</p>
+        </div>
+    </section>
+
+    <!-- Booking Form Section -->
+    <section class="py-20 px-6 md:px-20 bg-[#F6F4F1]">
+        <div class="max-w-3xl mx-auto bg-white shadow-xl rounded-3xl p-8 md:p-12 fade-in">
+            <h2 class="text-3xl font-semibold text-[#0A2133] text-center mb-6">Request Your Experience</h2>
+            <div class="gold-line mx-auto w-24 mb-8"></div>
+
+            <!-- Step Indicator -->
+            <div id="stepIndicator" class="text-center mb-10 text-[#0A2133]">
+                <p class="font-medium"><span id="stepText">Step 1 of 2</span></p>
+            </div>
+
+            <!-- Step 1 -->
+            <form id="bookingForm" class="space-y-6">
+                <div id="step1" class="space-y-6">
+                    <label class="block">
+                        <span class="block text-sm font-medium text-gray-700 mb-1">Select Booking Type</span>
+                        <select id="bookingType" name="bookingType"
+                            class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:ring-[#C9A66B] focus:border-[#C9A66B]">
+                            <option value="">Select an option</option>
+                            <option value="membership">Membership Inquiry</option>
+                            <option value="experience">Hosted Experience</option>
+                        </select>
+                    </label>
+
+                    <label class="block">
+                        <span class="block text-sm font-medium text-gray-700 mb-1">Preferred Date Range</span>
+                        <input type="text" name="dates" placeholder="e.g. 10–15 June 2025"
+                            class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:ring-[#C9A66B] focus:border-[#C9A66B]" />
+                    </label>
+
+                    <label class="block">
+                        <span class="block text-sm font-medium text-gray-700 mb-1">Group Size</span>
+                        <input type="number" name="groupSize" placeholder="Number of guests"
+                            class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:ring-[#C9A66B] focus:border-[#C9A66B]" />
+                    </label>
+
+                    <div class="text-center pt-4">
+                        <button type="button" onclick="nextStep()"
+                            class="px-8 py-3 rounded-full bg-[#0A2133] text-white font-semibold hover:bg-[#1c3a52] transition">Next
+                            Step</button>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div id="step2" class="hidden space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <label class="block">
+                            <span class="block text-sm font-medium text-gray-700 mb-1">Full Name</span>
+                            <input type="text" name="name" required
+                                class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:ring-[#C9A66B] focus:border-[#C9A66B]" />
+                        </label>
+                        <label class="block">
+                            <span class="block text-sm font-medium text-gray-700 mb-1">Email Address</span>
+                            <input type="email" name="email" required
+                                class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:ring-[#C9A66B] focus:border-[#C9A66B]" />
+                        </label>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <label class="block">
+                            <span class="block text-sm font-medium text-gray-700 mb-1">Phone Number</span>
+                            <input type="text" name="phone"
+                                class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:ring-[#C9A66B] focus:border-[#C9A66B]" />
+                        </label>
+                        <label class="block">
+                            <span class="block text-sm font-medium text-gray-700 mb-1">Company / Club Name</span>
+                            <input type="text" name="company"
+                                class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:ring-[#C9A66B] focus:border-[#C9A66B]" />
+                        </label>
+                    </div>
+
+                    <label class="block">
+                        <span class="block text-sm font-medium text-gray-700 mb-1">Preferences & Notes</span>
+                        <textarea name="message" rows="4"
+                            placeholder="Tell us about your preferred destination, experience, or travel needs..."
+                            class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:ring-[#C9A66B] focus:border-[#C9A66B]"></textarea>
+                    </label>
+
+                    <div class="text-center pt-4 flex justify-center gap-4">
+                        <button type="button" onclick="prevStep()"
+                            class="px-8 py-3 rounded-full border border-[#C9A66B] text-[#0A2133] font-semibold hover:bg-[#C9A66B] hover:text-white transition">Back</button>
+                        <button type="submit"
+                            class="px-8 py-3 rounded-full bg-[#C9A66B] text-[#0A2133] font-semibold hover:bg-[#d7b77a] transition">Submit
+                            Request</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmationModal" class="hidden fixed inset-0 bg-black/60 flex items-center justify-center z-50">
+        <div class="bg-white p-10 rounded-3xl max-w-md text-center shadow-xl fade-in">
+            <h3 class="text-2xl font-semibold text-[#0A2133] mb-4">Thank You</h3>
+            <p class="text-gray-700 mb-6">Your request has been received.
+                A Rally & Roam concierge will contact you within 24 hours to confirm details and next steps.</p>
+            <button onclick="closeModal()"
+                class="px-6 py-3 rounded-full bg-[#0A2133] text-white font-semibold hover:bg-[#1c3a52] transition">Close</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-[#1B1F23] text-white py-12">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between gap-6">
+            <div>
+                <h4 class="font-semibold text-lg mb-2">Rally & Roam</h4>
+                <p class="text-white/70">Luxury Padel & Travel Experiences<br>By Invitation Only</p>
+            </div>
+            <div class="text-white/70">
+                <p>info@rallyandroam.com</p>
+                <p>© 2025 Rally & Roam. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS Logic for steps -->
+    <script>
+        const step1 = document.getElementById('step1');
+        const step2 = document.getElementById('step2');
+        const stepText = document.getElementById('stepText');
+        const form = document.getElementById('bookingForm');
+        const modal = document.getElementById('confirmationModal');
+
+        function nextStep() {
+            step1.classList.add('hidden');
+            step2.classList.remove('hidden');
+            stepText.textContent = 'Step 2 of 2';
+        }
+
+        function prevStep() {
+            step2.classList.add('hidden');
+            step1.classList.remove('hidden');
+            stepText.textContent = 'Step 1 of 2';
+        }
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            modal.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            form.reset();
+            step2.classList.add('hidden');
+            step1.classList.remove('hidden');
+            stepText.textContent = 'Step 1 of 2';
+        });
+
+        function closeModal() {
+            modal.classList.add('hidden');
+        }
+    </script>
+
+</body>
+
+</html>

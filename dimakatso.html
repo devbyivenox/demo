@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Dimakatso Carpentry — Crafted to Endure</title>
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- AOS for subtle on-scroll animations -->
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+
+    <!-- Swiper for testimonials/gallery -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <style>
+        :root {
+            --wood: #2b170c;
+            /* deep walnut */
+            --charcoal: #0e0e0f;
+            --gold: #b88b39;
+            --ivory: #f3efe8;
+            --muted: #bdb6af;
+        }
+
+        html,
+        body {
+            height: 100%;
+        }
+
+        body {
+            margin: 0;
+            font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+            background: linear-gradient(180deg, #080707 0%, #0f0e0d 100%);
+            color: var(--ivory);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--ivory)
+        }
+
+        /* gold text */
+        .gold {
+            background: linear-gradient(90deg, var(--gold), #e6c581);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent
+        }
+
+        /* hero */
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            will-change: transform;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(6, 4, 3, 0.35), rgba(6, 4, 3, 0.6));
+        }
+
+        .card {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(0, 0, 0, 0.18));
+            border: 1px solid rgba(255, 255, 255, 0.03)
+        }
+
+        .hover-lift {
+            transition: transform .45s cubic-bezier(.2, .9, .2, 1), box-shadow .45s;
+        }
+
+        .hover-lift:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.6)
+        }
+
+        /* thin rule */
+        .rule {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent)
+        }
+
+        input,
+        textarea {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            color: var(--ivory);
+        }
+
+        ::placeholder {
+            color: rgba(243, 239, 232, 0.45)
+        }
+
+        /* responsive tweaks */
+        @media (max-width:640px) {
+            .hero-title {
+                font-size: 2rem
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAV -->
+    <header class="fixed w-full z-50 top-6 px-6">
+        <div class="max-w-6xl mx-auto flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3">
+                <div
+                    class="w-10 h-10 rounded bg-[rgba(255,255,255,0.03)] border border-white/6 flex items-center justify-center">
+                    <img src="/images/logo-dimakatso.png" alt="Dimakatso" class="h-6 object-contain">
+                </div>
+                <span class="text-sm text-[var(--ivory)] font-medium tracking-widest">Dimakatso Carpentry</span>
+            </a>
+
+            <nav class="hidden md:flex gap-8 items-center text-sm text-[var(--ivory)]/90">
+                <a href="#about" class="hover:text-[var(--gold)] transition">About</a>
+                <a href="#portfolio" class="hover:text-[var(--gold)] transition">Portfolio</a>
+                <a href="#services" class="hover:text-[var(--gold)] transition">Services</a>
+                <a href="#contact" class="hover:text-[var(--gold)] transition">Contact</a>
+                <a href="#"
+                    class="ml-4 px-4 py-2 border border-white/6 rounded text-[var(--gold)] hover:bg-white/3 transition">Inquire</a>
+            </nav>
+
+            <div class="md:hidden">
+                <button id="menuBtn" class="p-2 rounded bg-white/3">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.5">
+                        <path d="M3 6h18M3 12h18M3 18h18" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <main>
+        <section id="home" class="relative h-screen flex items-center overflow-hidden">
+            <div id="heroBg" class="hero-bg" style="background-image:url('images/hero-wood-close.jpg');"></div>
+            <div class="hero-overlay"></div>
+
+            <div class="relative z-10 max-w-6xl mx-auto px-6">
+                <div class="grid grid-cols-12 gap-8 items-center">
+                    <div class="col-span-12 md:col-span-7 py-28">
+                        <p class="text-sm text-[var(--muted)] tracking-widest mb-4">BESPOKE • HANDCRAFTED • LEGACY</p>
+                        <h1 class="text-5xl md:text-6xl leading-tight font-semibold mb-6 hero-title" data-aos="fade-up">
+                            Crafted to Endure. Designed to Inspire.</h1>
+                        <p class="max-w-lg text-[var(--muted)] mb-8" data-aos="fade-up" data-aos-delay="100">Dimakatso
+                            Carpentry blends architectural clarity with artisanal technique — creating furniture and
+                            interiors that age gracefully and speak quietly of craft.</p>
+                        <div class="flex gap-4" data-aos="fade-up" data-aos-delay="200">
+                            <a href="#portfolio"
+                                class="px-6 py-3 rounded-md bg-[var(--gold)] text-[var(--charcoal)] font-medium hover:scale-[1.01] transition">Explore
+                                Portfolio</a>
+                            <a href="#contact"
+                                class="px-6 py-3 rounded-md border border-white/6 text-[var(--ivory)] hover:bg-white/5 transition">Request
+                                Consultation</a>
+                        </div>
+                    </div>
+
+                    <div class="col-span-12 md:col-span-5 py-28 hidden md:block">
+                        <div class="rounded-2xl overflow-hidden card hover-lift">
+                            <img src="images/hero-craft.jpg" alt="craft" class="w-full h-[380px] object-cover">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section id="about" class="pt-20 pb-12">
+            <div class="max-w-6xl mx-auto px-6 grid grid-cols-12 gap-8 items-center">
+                <div class="col-span-12 md:col-span-6" data-aos="fade-right">
+                    <h2 class="text-3xl font-semibold mb-4 gold">About the Craft</h2>
+                    <p class="text-[var(--muted)] mb-6">Founded on a lineage of master joiners, Dimakatso Carpentry is a
+                        studio where precision meets material integrity. We begin with timber — walnut, oak and other
+                        seasoned species — and refine every joint, edge and finish until the piece reads as architecture
+                        in miniature.
+                    </p>
+                    <ul class="grid grid-cols-1 gap-2 text-sm text-[var(--muted)]">
+                        <li>• Traditional joinery & modern engineering</li>
+                        <li>• Bespoke finishes: oil, matte lacquers, hand-rubbed patinas</li>
+                        <li>• Small-batch commissions & heritage restorations</li>
+                    </ul>
+                </div>
+                <div class="col-span-12 md:col-span-6" data-aos="fade-left">
+                    <div class="rounded-xl overflow-hidden card lux-shadow">
+                        <img src="images/about-workshop.jpg" alt="workshop" class="w-full h-72 object-cover">
+                        <div class="p-6">
+                            <blockquote class="text-[var(--ivory)] italic">"We design for decades — not seasons. Each
+                                piece begins with a sketch and ends with a bench-tested join."</blockquote>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PORTFOLIO GALLERY -->
+        <section id="portfolio" class="py-20">
+            <div class="max-w-6xl mx-auto px-6 text-center mb-12" data-aos="fade-up">
+                <h3 class="text-sm uppercase text-[var(--muted)] tracking-widest mb-3">Selected Works</h3>
+                <h2 class="text-4xl font-semibold gold">Portfolio</h2>
+                <p class="text-[var(--muted)] max-w-2xl mx-auto mt-4">Large-format photography that showcases material,
+                    scale and detail.</p>
+            </div>
+
+            <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <figure class="relative overflow-hidden rounded-2xl hover-lift" data-aos="zoom-in">
+                    <img src="images/portfolio-1.jpg"
+                        class="w-full h-80 object-cover transform transition duration-800 ease-in-out hover:scale-105"
+                        alt="">
+                </figure>
+
+                <figure class="relative overflow-hidden rounded-2xl hover-lift" data-aos="zoom-in" data-aos-delay="100">
+                    <img src="images/portfolio-2.jpg"
+                        class="w-full h-80 object-cover transform transition duration-800 ease-in-out hover:scale-105"
+                        alt="">
+                </figure>
+
+                <figure class="relative overflow-hidden rounded-2xl hover-lift" data-aos="zoom-in" data-aos-delay="200">
+                    <img src="images/portfolio-3.jpg"
+                        class="w-full h-80 object-cover transform transition duration-800 ease-in-out hover:scale-105"
+                        alt="">
+                </figure>
+
+                <figure class="relative overflow-hidden rounded-2xl hover-lift" data-aos="zoom-in" data-aos-delay="300">
+                    <img src="images/portfolio-4.jpg"
+                        class="w-full h-80 object-cover transform transition duration-800 ease-in-out hover:scale-105"
+                        alt="">
+                </figure>
+
+                <figure class="relative overflow-hidden rounded-2xl hover-lift" data-aos="zoom-in" data-aos-delay="400">
+                    <img src="images/portfolio-5.jpg"
+                        class="w-full h-80 object-cover transform transition duration-800 ease-in-out hover:scale-105"
+                        alt="">
+                </figure>
+
+                <figure class="relative overflow-hidden rounded-2xl hover-lift" data-aos="zoom-in" data-aos-delay="500">
+                    <img src="images/portfolio-6.jpg"
+                        class="w-full h-80 object-cover transform transition duration-800 ease-in-out hover:scale-105"
+                        alt="">
+                </figure>
+            </div>
+        </section>
+
+        <!-- SERVICES -->
+        <section id="services" class="py-20 bg-gradient-to-b from-transparent to-[rgba(255,255,255,0.02)]">
+            <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center" data-aos="fade-up">
+                    <h4 class="text-xl font-semibold mb-3">Custom Furniture</h4>
+                    <p class="text-[var(--muted)]">Tailored pieces — dining, storage and bespoke commissions crafted to
+                        fit the architecture of your home.</p>
+                </div>
+                <div class="text-center" data-aos="fade-up" data-aos-delay="100">
+                    <h4 class="text-xl font-semibold mb-3">Interior Woodwork</h4>
+                    <p class="text-[var(--muted)]">Built-in cabinetry, panelling and joinery solutions executed with
+                        architectural precision.</p>
+                </div>
+                <div class="text-center" data-aos="fade-up" data-aos-delay="200">
+                    <h4 class="text-xl font-semibold mb-3">Restorations</h4>
+                    <p class="text-[var(--muted)]">Heritage repairs and refinishing that preserve provenance while
+                        improving performance.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- TESTIMONIALS -->
+        <section id="testimonials" class="py-20">
+            <div class="max-w-6xl mx-auto px-6 text-center mb-8" data-aos="fade-up">
+                <h3 class="text-sm uppercase text-[var(--muted)] tracking-widest">What clients say</h3>
+                <h2 class="text-3xl font-semibold gold">Testimonials</h2>
+            </div>
+
+            <div class="max-w-4xl mx-auto px-6" data-aos="fade-up" data-aos-delay="100">
+                <div class="swiper mySwiper">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide card p-8 rounded-2xl">
+                            <p class="text-[var(--ivory)] italic mb-4">"Dimakatso delivered a wardrobe that transformed
+                                our morning routine — impeccable joinery and quiet presence."</p>
+                            <div class="flex items-center gap-3">
+                                <img src="images/client-1.jpg"
+                                    class="w-12 h-12 rounded-full object-cover border border-white/6">
+                                <div class="text-left">
+                                    <div class="font-medium">A. Nkosi</div>
+                                    <div class="text-xs text-[var(--muted)]">Private Client</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="swiper-slide card p-8 rounded-2xl">
+                            <p class="text-[var(--ivory)] italic mb-4">"Their team is professional, timeline-driven and
+                                blissfully detail-oriented."</p>
+                            <div class="flex items-center gap-3">
+                                <img src="images/client-2.jpg"
+                                    class="w-12 h-12 rounded-full object-cover border border-white/6">
+                                <div class="text-left">
+                                    <div class="font-medium">C. Maseko</div>
+                                    <div class="text-xs text-[var(--muted)]">Interior Designer</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-pagination mt-6"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact" class="py-20">
+            <div class="max-w-4xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+                <div data-aos="fade-right">
+                    <h2 class="text-3xl font-semibold gold mb-4">Contact the Studio</h2>
+                    <p class="text-[var(--muted)] mb-6">For commissions, restorations or consultations, share a brief
+                        outline and we will respond promptly. Studio visits are by appointment.</p>
+
+                    <div class="space-y-4 text-[var(--muted)] text-sm">
+                        <div class="flex items-start gap-3">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M22 12H2" />
+                            </svg>
+                            <div>
+                                <div class="font-medium">Studio</div>
+                                <div class="text-xs text-[var(--muted)]">Johannesburg / Cape Town (by appointment)</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M21 15v4a1 1 0 0 1-1 1h-3" />
+                            </svg>
+                            <div>
+                                <div class="font-medium">Phone</div>
+                                <div class="text-xs text-[var(--muted)]">+27 66 560 7043</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <form class="bg-[#0b0b0b] p-6 rounded-2xl card shadow-sm" data-aos="fade-left">
+                    <div class="grid grid-cols-1 gap-4">
+                        <input type="text" name="name" placeholder="Full name" class="p-3 rounded border border-white/6"
+                            required />
+                        <input type="email" name="email" placeholder="Email address"
+                            class="p-3 rounded border border-white/6" required />
+                        <input type="text" name="project" placeholder="Project type (e.g., Kitchen)"
+                            class="p-3 rounded border border-white/6" />
+                        <textarea rows="4" name="message" placeholder="Brief description"
+                            class="p-3 rounded border border-white/6"></textarea>
+                        <div class="flex items-center justify-between">
+                            <button class="px-6 py-3 rounded bg-[var(--gold)] text-[var(--charcoal)] font-medium">Send
+                                enquiry</button>
+                            <div class="text-xs text-[var(--muted)]">We typically reply within 48 hours</div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="py-12 mt-16 border-t border-white/6">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="text-sm text-[var(--muted)]">© 2025 Dimakatso Carpentry. All rights reserved.</div>
+            <div class="flex items-center gap-4 social text-[var(--ivory)]/90">
+                <a class="p-2 rounded hover:text-[var(--gold)] transition" href="#" aria-label="Instagram"><svg
+                        xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none">
+                        <rect x="3" y="3" width="18" height="18" rx="4" stroke="currentColor" stroke-width="1.2" />
+                        <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.2" />
+                        <path d="M17.5 6.5h.01" stroke="currentColor" stroke-width="1.2" />
+                    </svg></a>
+                <a class="p-2 rounded hover:text-[var(--gold)] transition" href="#" aria-label="LinkedIn"><svg
+                        xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none">
+                        <path d="M16 8a6 6 0 0 1 6 6v6h-4v-6a2 2 0 0 0-2-2h-.01c-1.1 0-2 .9-2 2v6h-4v-12h4v2"
+                            stroke="currentColor" stroke-width="1.2" />
+                    </svg></a>
+                <a class="p-2 rounded hover:text-[var(--gold)] transition" href="#" aria-label="Email"><svg
+                        xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none">
+                        <path d="M3 8l9 6 9-6" stroke="currentColor" stroke-width="1.2" />
+                        <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.2" />
+                    </svg></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        AOS.init({ duration: 900, once: true, easing: 'ease-in-out' });
+
+        // Hero parallax
+        const heroBg = document.getElementById('heroBg');
+        window.addEventListener('scroll', () => {
+            const sc = window.scrollY;
+            heroBg.style.transform = `translateY(${sc * 0.12}px) scale(1.02)`;
+        });
+
+        // mobile menu
+        const menuBtn = document.getElementById('menuBtn');
+        let menuOpen = false;
+        menuBtn?.addEventListener('click', () => {
+            menuOpen = !menuOpen;
+            if (menuOpen) {
+                const el = document.createElement('div');
+                el.id = 'mobileMenu';
+                el.className = 'fixed inset-0 bg-black/75 backdrop-blur flex items-center justify-center z-60';
+                el.innerHTML = `\n          <div class=\"text-center space-y-6\">\n            <a href=\"#about\" class=\"block text-xl text-white\">About</a>\n            <a href=\"#portfolio\" class=\"block text-xl text-white\">Portfolio</a>\n            <a href=\"#services\" class=\"block text-xl text-white\">Services</a>\n            <a href=\"#contact\" class=\"block text-xl text-white\">Contact</a>\n          </div>\n        `;
+                document.body.appendChild(el);
+                el.addEventListener('click', () => { el.remove(); menuOpen = false; });
+            } else {
+                document.getElementById('mobileMenu')?.remove();
+            }
+        });
+
+        // Swiper init
+        const swiper = new Swiper('.mySwiper', {
+            slidesPerView: 1,
+            spaceBetween: 20,
+            loop: true,
+            pagination: { el: '.swiper-pagination', clickable: true },
+            autoplay: { delay: 5200, disableOnInteraction: false }
+        });
+    </script>
+</body>
+
+</html>

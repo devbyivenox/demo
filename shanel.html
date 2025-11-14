@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>EstateLive Enterprise — Premium Real Estate Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --accent: #D6A14B;
+            /* warm gold accent for premium look */
+        }
+
+        body {
+            font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: Playfair Display, serif;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .card-shadow {
+            box-shadow: 0 10px 30px rgba(10, 10, 10, 0.18);
+        }
+
+        .fade-up {
+            transform: translateY(18px);
+            opacity: 0;
+            transition: all .6s ease;
+        }
+
+        .fade-up.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .chip {
+            background: linear-gradient(90deg, var(--accent), #c78b34);
+            color: #07121a;
+            font-weight: 700;
+            padding: .35rem .6rem;
+            border-radius: 999px;
+        }
+
+        /* property image gallery transitions */
+        .gallery-img {
+            transition: transform .35s ease;
+        }
+
+        .gallery-img:hover {
+            transform: scale(1.04);
+        }
+
+        /* modal backdrop */
+        .modal-backdrop {
+            background: rgba(2, 6, 23, 0.7);
+        }
+    </style>
+</head>
+
+<body class="bg-gradient-to-b from-gray-900 to-black text-gray-100 antialiased">
+
+    <!-- ===== HEADER / NAV ===== -->
+    <header id="site-header"
+        class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] md:w-[88%] lg:w-[78%] glass rounded-full px-6 py-3 flex items-center justify-between gap-4">
+        <a href="#" class="flex items-center gap-3">
+            <div class="rounded-full w-12 h-12 flex items-center justify-center"
+                style="background:linear-gradient(135deg,var(--accent),#c78b34);">
+                <span class="text-black font-bold">EL</span>
+            </div>
+            <div class="hidden md:block">
+                <div class="text-lg font-semibold">EstateLive</div>
+                <div class="text-xs text-gray-300">Enterprise Property Management</div>
+            </div>
+        </a>
+
+        <!-- search -->
+        <div class="flex-1 max-w-2xl">
+            <div class="flex items-center gap-3">
+                <input id="global-search" type="text" placeholder="Search suburb, city, or property reference..."
+                    class="w-full rounded-full px-4 py-2 bg-black/40 placeholder:text-gray-300 focus:outline-none focus:ring-2 focus:ring-yellow-500 transition" />
+                <button id="search-btn"
+                    class="bg-yellow-500 text-black px-4 py-2 rounded-full font-semibold hover:brightness-95">Search</button>
+            </div>
+        </div>
+
+        <div class="hidden md:flex items-center gap-4">
+            <a href="#contact"
+                class="text-sm px-4 py-2 border border-white/10 rounded-full hover:bg-white/5">Contact</a>
+            <a href="#" class="text-sm px-4 py-2 rounded-full"
+                style="background:var(--accent); color:#07121a; font-weight:700;">List Property</a>
+        </div>
+
+        <!-- mobile menu -->
+        <button id="mobile-menu-btn" class="md:hidden text-gray-100">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8h16M4 16h16" />
+            </svg>
+        </button>
+    </header>
+
+    <!-- dynamic spacer so content doesn't hide under floating nav -->
+    <div id="header-spacer" style="height:92px;"></div>
+
+    <main class="relative">
+
+        <!-- ===== HERO ===== -->
+        <section id="hero" class="relative min-h-[68vh] lg:min-h-[80vh] flex items-center">
+            <div class="absolute inset-0">
+                <img src="https://images.unsplash.com/photo-1572120360610-d971b9b1e9f1?q=80&w=1600&auto=format&fit=crop"
+                    class="w-full h-full object-cover brightness-50" alt="city skyline">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+            </div>
+
+            <div class="container mx-auto relative z-20 px-6">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+                    <div class="text-left">
+                        <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-4"
+                            style="color:transparent; background-clip:text; -webkit-background-clip:text; background-image: linear-gradient(90deg, #fff, var(--accent));">
+                            EstateLive Enterprise
+                        </h1>
+                        <p class="text-lg text-gray-300 mb-6 max-w-xl">Premium property platform for enterprises,
+                            agencies and high-net-worth portfolios. List, manage & show properties with live data,
+                            beautiful imagery and enterprise-grade features.</p>
+
+                        <div class="flex gap-4">
+                            <a href="#listings"
+                                class="px-6 py-3 rounded-full bg-yellow-500 text-black font-semibold hover:brightness-95">Explore
+                                Listings</a>
+                            <a href="#contact"
+                                class="px-6 py-3 rounded-full border border-white/20 hover:bg-white/5">Request Demo</a>
+                        </div>
+
+                        <div class="mt-10 flex gap-6">
+                            <div class="p-4 bg-white/5 rounded-lg text-center">
+                                <div class="text-2xl font-bold">1,204</div>
+                                <div class="text-xs text-gray-300">Active Listings</div>
+                            </div>
+                            <div class="p-4 bg-white/5 rounded-lg text-center">
+                                <div class="text-2xl font-bold">98%</div>
+                                <div class="text-xs text-gray-300">Average Occupancy</div>
+                            </div>
+                            <div class="p-4 bg-white/5 rounded-lg text-center">
+                                <div class="text-2xl font-bold">24/7</div>
+                                <div class="text-xs text-gray-300">Support</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- quick filters panel -->
+                    <aside class="glass rounded-xl p-6 card-shadow">
+                        <h3 class="text-xl font-semibold mb-4">Quick Filters</h3>
+                        <div class="space-y-3">
+                            <div>
+                                <label class="text-xs text-gray-300">Property Type</label>
+                                <select id="filter-type" class="w-full rounded-md bg-black/30 p-2">
+                                    <option value="any">Any</option>
+                                    <option value="apartment">Apartment</option>
+                                    <option value="house">House</option>
+                                    <option value="commercial">Commercial</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="text-xs text-gray-300">Bedrooms</label>
+                                <select id="filter-beds" class="w-full rounded-md bg-black/30 p-2">
+                                    <option value="any">Any</option>
+                                    <option value="1">1+</option>
+                                    <option value="2">2+</option>
+                                    <option value="3">3+</option>
+                                    <option value="4">4+</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="text-xs text-gray-300">Max Price (R)</label>
+                                <input id="filter-price" type="range" min="5000" max="20000000" step="5000"
+                                    value="5000000" class="w-full">
+                                <div class="text-xs text-gray-300 mt-1">Up to: <span id="price-value">R 5,000,000</span>
+                                </div>
+                            </div>
+                            <div class="flex gap-3 mt-3">
+                                <button id="apply-filters"
+                                    class="flex-1 px-4 py-2 rounded-full bg-yellow-500 text-black font-semibold">Apply</button>
+                                <button id="reset-filters"
+                                    class="flex-1 px-4 py-2 rounded-full border border-white/10">Reset</button>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== LISTINGS / GRID ===== -->
+        <section id="listings" class="py-20 px-6">
+            <div class="container mx-auto">
+                <div class="flex items-center justify-between mb-8">
+                    <h2 class="text-3xl font-bold">Featured Properties</h2>
+                    <div class="flex items-center gap-3">
+                        <label class="text-sm text-gray-300">Sort</label>
+                        <select id="sort-by" class="rounded-md bg-black/20 p-2">
+                            <option value="featured">Featured</option>
+                            <option value="price-asc">Price low → high</option>
+                            <option value="price-desc">Price high → low</option>
+                            <option value="beds-desc">Most beds</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- grid -->
+                <div id="properties-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- JS will populate property cards here -->
+                </div>
+
+                <!-- load more -->
+                <div class="text-center mt-12">
+                    <button id="load-more" class="px-6 py-3 rounded-full border border-white/10 hover:bg-white/5">Load
+                        more</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== MAP & CONTACT BAR ===== -->
+        <section class="py-20 px-6 bg-black/80">
+            <div class="container mx-auto grid lg:grid-cols-2 gap-10">
+                <div class="h-96 rounded-xl overflow-hidden shadow-lg">
+                    <!-- OpenStreetMap embed (replace center with dynamic coords in prod) -->
+                    <iframe width="100%" height="100%" frameborder="0" scrolling="no"
+                        src="https://www.openstreetmap.org/export/embed.html?bbox=28.0%2C-26.1%2C28.2%2C-25.9&amp;layer=mapnik"
+                        aria-hidden="false"></iframe>
+                </div>
+                <div class="glass rounded-xl p-8 card-shadow">
+                    <h3 class="text-2xl font-semibold mb-4">Get a custom enterprise demo</h3>
+                    <p class="text-gray-300 mb-6">We tailor dashboards, bulk imports, branded portals and SLA-backed
+                        support for agencies and property groups.</p>
+                    <form id="demo-form" class="space-y-4">
+                        <input type="text" id="demo-name" placeholder="Your name / company"
+                            class="w-full p-3 rounded bg-black/20" />
+                        <input type="email" id="demo-email" placeholder="Business email"
+                            class="w-full p-3 rounded bg-black/20" />
+                        <input type="tel" id="demo-phone" placeholder="Phone / WhatsApp"
+                            class="w-full p-3 rounded bg-black/20" />
+                        <textarea id="demo-message" rows="3" placeholder="Short message"
+                            class="w-full p-3 rounded bg-black/20"></textarea>
+                        <div class="flex gap-3">
+                            <button type="submit"
+                                class="px-6 py-3 rounded-full bg-yellow-500 text-black font-semibold">Request
+                                Demo</button>
+                            <button id="contact-sales" type="button"
+                                class="px-6 py-3 rounded-full border border-white/10">Contact Sales</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== FOOTER ===== -->
+        <footer class="py-10 text-center text-gray-400">
+            <div class="container mx-auto">
+                <div class="flex flex-col md:flex-row gap-6 justify-between items-center">
+                    <div>© <span id="year"></span> EstateLive Enterprise</div>
+                    <div class="flex gap-6">
+                        <a href="#" class="hover:text-white">Privacy</a>
+                        <a href="#" class="hover:text-white">Terms</a>
+                        <a href="#" class="hover:text-white">Support</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- PROPERTY DETAIL MODAL -->
+    <div id="property-modal" class="fixed inset-0 hidden items-center justify-center z-60">
+        <div class="absolute inset-0 modal-backdrop"></div>
+        <div class="relative max-w-4xl w-[94%] lg:w-[80%] bg-gray-900 rounded-2xl overflow-hidden card-shadow">
+            <div class="grid lg:grid-cols-2">
+                <div class="relative bg-black">
+                    <img id="modal-main-image" src="" alt="property" class="w-full h-96 object-cover">
+                    <div class="absolute left-4 top-4 flex gap-2">
+                        <button id="modal-prev" class="bg-black/50 text-white p-2 rounded-full">◀</button>
+                        <button id="modal-next" class="bg-black/50 text-white p-2 rounded-full">▶</button>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div class="flex items-start justify-between gap-3">
+                        <div>
+                            <h3 id="modal-title" class="text-2xl font-bold"></h3>
+                            <div id="modal-sub" class="text-sm text-gray-300"></div>
+                        </div>
+                        <div class="text-right">
+                            <div id="modal-price" class="text-xl font-extrabold text-yellow-400"></div>
+                            <div class="text-xs text-gray-400">Ref: <span id="modal-ref"></span></div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 text-gray-200" id="modal-desc"></div>
+
+                    <div class="mt-6">
+                        <h4 class="font-semibold mb-2">Features</h4>
+                        <ul id="modal-features" class="grid grid-cols-2 gap-2 text-sm text-gray-300"></ul>
+                    </div>
+
+                    <div class="mt-6">
+                        <form id="enquire-form" class="space-y-3">
+                            <input type="text" id="enq-name" placeholder="Your name"
+                                class="w-full p-2 rounded bg-black/10" required>
+                            <input type="tel" id="enq-phone" placeholder="Phone / WhatsApp"
+                                class="w-full p-2 rounded bg-black/10" required>
+                            <button type="submit"
+                                class="w-full py-2 rounded bg-yellow-500 text-black font-semibold">Enquire about
+                                property</button>
+                        </form>
+                    </div>
+
+                    <button id="modal-close" class="absolute right-4 top-4 text-gray-300">✕</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPTS: data, interactivity -->
+    <script>
+        // sample property dataset (replace with live API later)
+        const properties = [
+            {
+                id: 'EL-001',
+                title: 'Riverside Luxury Apartment',
+                sub: 'Sandton, Johannesburg',
+                price: 4200000,
+                type: 'apartment',
+                beds: 3,
+                images: [
+                    'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1400&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?q=80&w=1400&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1542317854-3f8aa2a11f28?q=80&w=1400&auto=format&fit=crop'
+                ],
+                features: ['3 Beds', '2 Baths', 'Pool', 'Secure parking'],
+                desc: 'A sophisticated apartment overlooking the river — minimalist finishes and premium appliances.',
+                featured: true
+            },
+            {
+                id: 'EL-002',
+                title: 'Parkview Family House',
+                sub: 'Midrand',
+                price: 9800000,
+                type: 'house',
+                beds: 4,
+                images: [
+                    'https://images.unsplash.com/photo-1507089947368-19c1da9775ae?q=80&w=1400&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1493809842364-78817add7ffb?q=80&w=1400&auto=format&fit=crop',
+                ],
+                features: ['4 Beds', '3 Baths', 'Large garden', 'Double garage'],
+                desc: 'Family home with open plan kitchen and expansive garden — ideal for premium living.',
+                featured: true
+            },
+            {
+                id: 'EL-003',
+                title: 'Modern Office Suite',
+                sub: 'Bryanston',
+                price: 6500000,
+                type: 'commercial',
+                beds: 0,
+                images: [
+                    'https://images.unsplash.com/photo-1523217582562-09d0def993a6?q=80&w=1400&auto=format&fit=crop',
+                ],
+                features: ['Open plan', 'Parking bays', 'High speed internet'],
+                desc: 'Executive suite tailored for businesses seeking prestige addresses.',
+                featured: false
+            },
+            // add more...
+        ];
+
+        // utilities
+        const currency = (n) => 'R ' + n.toLocaleString();
+
+        // DOM elements
+        const grid = document.getElementById('properties-grid');
+        const searchInput = document.getElementById('global-search');
+        const filterType = document.getElementById('filter-type');
+        const filterBeds = document.getElementById('filter-beds');
+        const filterPrice = document.getElementById('filter-price');
+        const priceValue = document.getElementById('price-value');
+        const applyFilters = document.getElementById('apply-filters');
+        const resetFilters = document.getElementById('reset-filters');
+        const sortBy = document.getElementById('sort-by');
+        const loadMoreBtn = document.getElementById('load-more');
+
+        // modal elements
+        const modal = document.getElementById('property-modal');
+        const modalMainImg = document.getElementById('modal-main-image');
+        const modalTitle = document.getElementById('modal-title');
+        const modalSub = document.getElementById('modal-sub');
+        const modalPrice = document.getElementById('modal-price');
+        const modalRef = document.getElementById('modal-ref');
+        const modalDesc = document.getElementById('modal-desc');
+        const modalFeatures = document.getElementById('modal-features');
+        const modalClose = document.getElementById('modal-close');
+        const modalPrev = document.getElementById('modal-prev');
+        const modalNext = document.getElementById('modal-next');
+
+        let displayed = 0;
+        const perPage = 6;
+        let currentResults = [...properties];
+        let currentModalIndex = 0;
+        let currentImages = [];
+
+        // render a property card
+        function makeCard(p) {
+            const div = document.createElement('div');
+            div.className = 'relative rounded-xl overflow-hidden bg-black/20 card-shadow hover:translate-y-[-6px] transition-all duration-300';
+            div.innerHTML = `
+      <div class="relative h-56">
+        <img src="${p.images[0]}" alt="${p.title}" class="w-full h-full object-cover gallery-img">
+        <div class="absolute left-4 top-4 chip">${p.type.toUpperCase()}</div>
+        ${p.featured ? '<div class="absolute right-4 top-4 bg-yellow-500 text-black px-3 py-1 rounded-full font-semibold">Featured</div>' : ''}
+      </div>
+      <div class="p-4">
+        <div class="flex justify-between items-start">
+          <div>
+            <h3 class="font-semibold text-lg">${p.title}</h3>
+            <div class="text-sm text-gray-300">${p.sub}</div>
+          </div>
+          <div class="text-right">
+            <div class="text-yellow-400 font-extrabold">${currency(p.price)}</div>
+            <div class="text-xs text-gray-400">${p.beds} beds</div>
+          </div>
+        </div>
+        <p class="text-sm text-gray-300 mt-3 line-clamp-2">${p.desc}</p>
+        <div class="mt-4 flex gap-3">
+          <button class="open-modal-btn px-4 py-2 rounded-full bg-yellow-500 text-black font-semibold">View</button>
+          <button class="px-4 py-2 rounded-full border border-white/10">Save</button>
+          <button class="px-4 py-2 rounded-full border border-white/10">Share</button>
+        </div>
+      </div>
+    `;
+            // attach event
+            div.querySelector('.open-modal-btn').addEventListener('click', () => openModal(p));
+            return div;
+        }
+
+        // render results (with pagination)
+        function renderResults(reset = true) {
+            if (reset) {
+                grid.innerHTML = '';
+                displayed = 0;
+            }
+            const slice = currentResults.slice(displayed, displayed + perPage);
+            slice.forEach(p => grid.appendChild(makeCard(p)));
+            displayed += slice.length;
+            loadMoreBtn.style.display = displayed < currentResults.length ? 'inline-block' : 'none';
+            // reveal animations
+            document.querySelectorAll('#properties-grid > div').forEach((el, idx) => {
+                setTimeout(() => el.classList.add('fade-up', 'show'), idx * 80);
+            });
+        }
+
+        // filters
+        function applyFilterLogic() {
+            const q = searchInput.value.trim().toLowerCase();
+            const type = filterType.value;
+            const beds = filterBeds.value;
+            const maxPrice = Number(filterPrice.value);
+            currentResults = properties.filter(p => {
+                if (type !== 'any' && p.type !== type) return false;
+                if (beds !== 'any' && p.beds < Number(beds)) return false;
+                if (p.price > maxPrice) return false;
+                if (q) {
+                    const hay = (p.title + ' ' + p.sub + ' ' + p.desc).toLowerCase();
+                    if (!hay.includes(q)) return false;
+                }
+                return true;
+            });
+            sortResults();
+            renderResults(true);
+        }
+
+        function sortResults() {
+            const s = sortBy.value;
+            if (s === 'price-asc') currentResults.sort((a, b) => a.price - b.price);
+            else if (s === 'price-desc') currentResults.sort((a, b) => b.price - a.price);
+            else if (s === 'beds-desc') currentResults.sort((a, b) => b.beds - a.beds);
+            else currentResults.sort((a, b) => b.featured - a.featured);
+        }
+
+        // modal
+        function openModal(p) {
+            currentImages = p.images;
+            currentModalIndex = 0;
+            modalMainImg.src = currentImages[0];
+            modalTitle.textContent = p.title;
+            modalSub.textContent = p.sub;
+            modalPrice.textContent = currency(p.price);
+            modalRef.textContent = p.id;
+            modalDesc.textContent = p.desc;
+            modalFeatures.innerHTML = '';
+            p.features.forEach(f => {
+                const li = document.createElement('li');
+                li.textContent = f;
+                modalFeatures.appendChild(li);
+            });
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        modalPrev.addEventListener('click', () => {
+            if (currentImages.length === 0) return;
+            currentModalIndex = (currentModalIndex - 1 + currentImages.length) % currentImages.length;
+            modalMainImg.src = currentImages[currentModalIndex];
+        });
+        modalNext.addEventListener('click', () => {
+            if (currentImages.length === 0) return;
+            currentModalIndex = (currentModalIndex + 1) % currentImages.length;
+            modalMainImg.src = currentImages[currentModalIndex];
+        });
+        modalClose.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+
+        // initial setup
+        document.addEventListener('DOMContentLoaded', () => {
+            // set initial price label
+            priceValue.textContent = 'R ' + Number(filterPrice.value).toLocaleString();
+
+            // render all
+            sortResults();
+            renderResults(true);
+
+            // listeners
+            applyFilters.addEventListener('click', applyFilterLogic);
+            resetFilters.addEventListener('click', () => {
+                filterType.value = 'any';
+                filterBeds.value = 'any';
+                filterPrice.value = 5000000;
+                priceValue.textContent = 'R 5,000,000';
+                searchInput.value = '';
+                currentResults = [...properties];
+                sortResults();
+                renderResults(true);
+            });
+            filterPrice.addEventListener('input', () => priceValue.textContent = 'R ' + Number(filterPrice.value).toLocaleString());
+            sortBy.addEventListener('change', () => { sortResults(); renderResults(true); });
+            loadMoreBtn.addEventListener('click', () => renderResults(false));
+            document.getElementById('demo-form')?.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('Thanks — demo request received. We will be in touch.');
+                e.target.reset();
+            });
+            document.getElementById('enquire-form')?.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('Enquiry received. Our agent will contact you.');
+                e.target.reset();
+            });
+            // search quick
+            document.getElementById('search-btn').addEventListener('click', applyFilterLogic);
+
+            // header spacer dynamic height (so hero not hidden)
+            const header = document.getElementById('site-header');
+            const spacer = document.getElementById('header-spacer');
+            function setSpacer() { spacer.style.height = header.getBoundingClientRect().height + 'px'; }
+            setSpacer();
+            window.addEventListener('resize', setSpacer);
+        });
+
+        // year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+
+</html>

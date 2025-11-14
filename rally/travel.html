@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Group & Club Travel | Rally & Roam</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F6F4F1;
+            color: #1B1F23;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .gold-line {
+            height: 1px;
+            background: linear-gradient(to right, transparent, #C9A66B, transparent);
+        }
+
+        .fade-in {
+            animation: fadeIn 0.9s ease-in-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body class="antialiased">
+
+    <!-- Hero Section -->
+    <section class="relative min-h-[80vh] flex items-center justify-center bg-center bg-cover"
+        style="background-image: url('images/group-travel-hero.jpg');">
+        <div class="absolute inset-0 bg-gradient-to-b from-black/40 to-black/70"></div>
+        <div class="relative z-10 text-center text-white px-6">
+            <h1 class="text-4xl md:text-6xl font-semibold mb-4 fade-in">Group & Club Travel</h1>
+            <p class="max-w-2xl mx-auto text-lg md:text-xl text-white/90 fade-in">Where sport, culture, and connection
+                meet.
+                Travel designed for teams, clubs, and communities who move with purpose.</p>
+        </div>
+    </section>
+
+    <!-- Intro Section -->
+    <section class="py-20 px-6 md:px-20 bg-[#F6F4F1]">
+        <div class="max-w-5xl mx-auto text-center">
+            <h2 class="text-3xl md:text-4xl font-semibold mb-6 text-[#0A2133]">Curated Journeys for Clubs & Groups</h2>
+            <div class="gold-line mx-auto w-24 mb-8"></div>
+            <p class="text-lg text-gray-700 max-w-3xl mx-auto leading-relaxed fade-in">
+                Unlike traditional operators who sell family holidays, <strong>Rally & Roam</strong> curates exclusive
+                journeys for
+                <em>groups, clubs, and communities</em> seeking something more — a blend of athletic energy, cultural
+                depth, and human connection.
+                Whether it’s a padel club retreat on the coast of Portugal or a bespoke golf and gastronomy week in
+                Tuscany,
+                our trips are designed to strengthen bonds both on and off the court.
+            </p>
+        </div>
+    </section>
+
+    <!-- Experience Highlights -->
+    <section class="py-16 px-6 md:px-20 bg-white">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-10 fade-in">
+            <div class="bg-[#F6F4F1] rounded-3xl overflow-hidden shadow-md">
+                <img src="images/sport-journey.jpg" alt="Sport & Competition" class="w-full h-56 object-cover">
+                <div class="p-8">
+                    <h3 class="text-2xl font-semibold text-[#0A2133] mb-3">Sport & Competition</h3>
+                    <p class="text-gray-700 leading-relaxed">From padel tournaments to cycling tours and wellness
+                        retreats,
+                        each itinerary blends physical experience with luxury hospitality and tailored coaching
+                        sessions.</p>
+                </div>
+            </div>
+
+            <div class="bg-[#F6F4F1] rounded-3xl overflow-hidden shadow-md">
+                <img src="images/cultural-journey.jpg" alt="Culture & Discovery" class="w-full h-56 object-cover">
+                <div class="p-8">
+                    <h3 class="text-2xl font-semibold text-[#0A2133] mb-3">Culture & Discovery</h3>
+                    <p class="text-gray-700 leading-relaxed">We build itineraries that immerse you in local stories —
+                        vineyard dinners,
+                        design districts, private galleries, and culinary masterclasses led by local artisans.</p>
+                </div>
+            </div>
+
+            <div class="bg-[#F6F4F1] rounded-3xl overflow-hidden shadow-md">
+                <img src="images/connection-journey.jpg" alt="Connection & Community" class="w-full h-56 object-cover">
+                <div class="p-8">
+                    <h3 class="text-2xl font-semibold text-[#0A2133] mb-3">Connection & Community</h3>
+                    <p class="text-gray-700 leading-relaxed">Our trips are built around shared moments — from team
+                        dinners under the stars
+                        to reflective mornings in nature. We create space for connection, collaboration, and purpose.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Journey -->
+    <section class="py-20 px-6 md:px-20 bg-[#F6F4F1]">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 items-center">
+            <div class="fade-in">
+                <h2 class="text-3xl md:text-4xl font-semibold mb-6 text-[#0A2133]">Featured Club Journey:
+                    <span class="text-[#C9A66B] block mt-1">The Padel Riviera Escape</span>
+                </h2>
+                <p class="text-gray-700 leading-relaxed mb-6">
+                    A 5-day immersion in the South of France — combining world-class padel training, Mediterranean
+                    cuisine,
+                    coastal exploration, and exclusive access to private courts overlooking the sea.
+                </p>
+                <ul class="list-disc pl-6 text-gray-700 mb-8">
+                    <li>Private luxury villa accommodation</li>
+                    <li>Daily padel sessions with international coaches</li>
+                    <li>Winery visits & curated dining experiences</li>
+                    <li>Personal concierge and transport services</li>
+                </ul>
+                <a href="booking.html"
+                    class="inline-block px-8 py-3 rounded-full bg-[#C9A66B] text-[#0A2133] font-semibold hover:bg-[#d7b77a] transition">Request
+                    a Group Itinerary</a>
+            </div>
+
+            <div class="fade-in">
+                <img src="images/padel-riviera.jpg" alt="Padel Riviera Escape"
+                    class="rounded-3xl shadow-xl object-cover w-full h-[450px]">
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="relative py-28 flex items-center justify-center bg-center bg-cover"
+        style="background-image: url('images/group-cta.jpg');">
+        <div class="absolute inset-0 bg-black/60"></div>
+        <div class="relative z-10 text-center text-white px-6 fade-in">
+            <h2 class="text-4xl md:text-5xl font-semibold mb-4">Craft a Journey That Connects</h2>
+            <p class="max-w-2xl mx-auto text-lg text-white/80 mb-8">Invite your members, teammates, or friends to
+                explore the world —
+                with itineraries designed for unity, movement, and meaning.</p>
+            <a href="booking.html"
+                class="px-8 py-4 rounded-full bg-[#C9A66B] text-[#0A2133] font-semibold hover:bg-[#d7b77a] transition">Start
+                Planning</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#1B1F23] text-white py-12">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between gap-6">
+            <div>
+                <h4 class="font-semibold text-lg mb-2">Rally & Roam</h4>
+                <p class="text-white/70">Luxury Padel & Travel Experiences<br>By Invitation Only</p>
+            </div>
+            <div class="text-white/70">
+                <p>info@rallyandroam.com</p>
+                <p>© 2025 Rally & Roam. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>

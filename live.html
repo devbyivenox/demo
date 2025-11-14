@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Cartrex Global Supplies — Enterprise Print Solutions</title>
+    <meta name="description"
+        content="Enterprise-grade printer cartridges, toners and office consumables for global businesses. Bulk pricing, contract supply and API ordering." />
+
+    <!-- Inter font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CDN (Play CDN for single-file demo) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0b4da3', /* royal blue */
+                        accent: '#b7bcc1',  /* metallic silver */
+                        charcoal: '#111216'
+                    },
+                    fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui'] },
+                    boxShadow: { 'soft-lg': '0 6px 22px rgba(12,16,22,0.12)' }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* subtle focus ring */
+        :root {
+            color-scheme: light
+        }
+
+        .focus-ring:focus {
+            outline: 2px solid rgba(11, 77, 163, 0.18);
+            outline-offset: 3px
+        }
+
+        /* micro animation for product tile */
+        .tile-enter {
+            opacity: 0;
+            transform: translateY(10px)
+        }
+
+        .tile-enter.show {
+            opacity: 1;
+            transform: none;
+            transition: all .5s cubic-bezier(.2, .9, .3, 1)
+        }
+
+        /* polished hero overlay */
+        .hero-gradient {
+            background: linear-gradient(180deg, rgba(17, 18, 22, 0.45), rgba(255, 255, 255, 0.02));
+            backdrop-filter: blur(2px)
+        }
+    </style>
+</head>
+
+<body class="antialiased text-charcoal bg-white font-sans">
+    <!-- Topbar / Nav -->
+    <header class="border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3">
+                <div
+                    class="w-10 h-10 rounded-md bg-gradient-to-br from-primary to-accent flex items-center justify-center text-white font-bold shadow-soft-lg">
+                    C</div>
+                <div>
+                    <h1 class="text-lg font-semibold">Cartrex Global Supplies</h1>
+                    <p class="text-xs text-gray-500 -mt-1">Enterprise Print Solutions</p>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-6 text-sm">
+                <a href="#solutions" class="hover:text-primary transition">Enterprise Solutions</a>
+                <a href="#catalog" class="hover:text-primary transition">Product Catalog</a>
+                <a href="#sustainability" class="hover:text-primary transition">Sustainability</a>
+                <a href="#partners" class="hover:text-primary transition">Partners</a>
+                <a href="#contact" class="text-sm px-4 py-2 rounded-md border border-gray-200 hover:bg-gray-50">Contact
+                    Sales</a>
+            </nav>
+
+            <div class="flex items-center gap-4">
+                <button id="accountBtn"
+                    class="text-sm px-4 py-2 rounded-md bg-primary text-white hover:brightness-95 transition">Corporate
+                    Account</button>
+                <button id="cartToggle" aria-label="Open cart"
+                    class="p-2 rounded-md border border-gray-200 hover:shadow-soft-lg focus-ring">🛒 <span
+                        id="cartCount" class="ml-2 text-sm">0</span></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="relative overflow-hidden">
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=1920&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder"
+                alt="Enterprise office prints" class="w-full h-96 object-cover brightness-75" />
+            <div class="absolute inset-0 hero-gradient"></div>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-6 py-20">
+            <div class="bg-white/70 backdrop-blur-sm rounded-2xl p-8 max-w-4xl shadow-soft-lg">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-charcoal">Empowering Businesses with Reliable Print
+                    Solutions at Scale.</h2>
+                <p class="mt-4 text-gray-600">Bulk procurement, contract managed supply, and API-integrated ordering —
+                    built for operations teams and procurement leaders.</p>
+
+                <div class="mt-6 flex flex-col sm:flex-row gap-3">
+                    <a href="#catalog" class="px-6 py-3 rounded-md bg-primary text-white font-medium">Explore
+                        Catalogue</a>
+                    <a href="#corporate" class="px-6 py-3 rounded-md border border-gray-200 hover:bg-gray-50">Request
+                        Corporate Pricing</a>
+                </div>
+
+                <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
+                    <div class="p-4 rounded-lg border border-gray-100">
+                        <div class="text-xs text-gray-500">Next-day Delivery</div>
+                        <div class="font-medium mt-1">Same-day dispatch in metro areas</div>
+                    </div>
+                    <div class="p-4 rounded-lg border border-gray-100">
+                        <div class="text-xs text-gray-500">Guaranteed Compatibility</div>
+                        <div class="font-medium mt-1">Tested & certified by engineers</div>
+                    </div>
+                    <div class="p-4 rounded-lg border border-gray-100">
+                        <div class="text-xs text-gray-500">Sustainability</div>
+                        <div class="font-medium mt-1">Recycling & circular programs</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="max-w-7xl mx-auto px-6 py-12">
+        <!-- Enterprise Solutions Overview -->
+        <section id="solutions" class="mb-12">
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <h3 class="text-2xl font-bold">Enterprise Solutions Overview</h3>
+                    <p class="mt-4 text-gray-600">Cartrex designs supply programs for large scale operations — from
+                        multi-site contract fulfillment and SLA-backed deliveries to customization for OEM and private
+                        label needs.</p>
+
+                    <ul class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                        <li class="p-4 border rounded-lg">
+                            <div class="font-medium">Bulk Purchasing</div>
+                            <div class="text-gray-500 mt-1">Tiered pricing, automated replenishment and demand
+                                forecasts.</div>
+                        </li>
+                        <li class="p-4 border rounded-lg">
+                            <div class="font-medium">Contract Supply</div>
+                            <div class="text-gray-500 mt-1">Long-term SLAs with dedicated account managers.</div>
+                        </li>
+                        <li class="p-4 border rounded-lg">
+                            <div class="font-medium">Custom B2B Pricing</div>
+                            <div class="text-gray-500 mt-1">Invoice terms, purchase orders, and EDI/API connectivity.
+                            </div>
+                        </li>
+                        <li class="p-4 border rounded-lg">
+                            <div class="font-medium">Enterprise Integrations</div>
+                            <div class="text-gray-500 mt-1">API ordering, SSO, and ERP connectors (SAP, Oracle).</div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="rounded-lg overflow-hidden shadow-soft-lg">
+                    <img src="https://images.unsplash.com/photo-1527443154391-507e9dc6c5cc?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder"
+                        alt="Supply chain dashboard" class="w-full h-full object-cover" />
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Catalog -->
+        <section id="catalog" class="mb-12">
+            <div class="flex items-center justify-between mb-6">
+                <div>
+                    <h3 class="text-2xl font-bold">Product Catalog</h3>
+                    <p class="text-gray-600 text-sm">Search by category, brand or SKU. Compatible and OEM lines
+                        available.</p>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <select id="brandFilter" class="border px-3 py-2 rounded-md text-sm focus-ring">
+                        <option value="all">All Brands</option>
+                        <option>HP</option>
+                        <option>Canon</option>
+                        <option>Brother</option>
+                        <option>Samsung</option>
+                    </select>
+                    <select id="categoryFilter" class="border px-3 py-2 rounded-md text-sm focus-ring">
+                        <option value="all">All Categories</option>
+                        <option value="cartridge">Cartridges</option>
+                        <option value="toner">Toners</option>
+                        <option value="printer">Printers</option>
+                        <option value="accessory">Accessories</option>
+                    </select>
+                    <input id="searchInput" placeholder="Search SKU or model"
+                        class="border px-3 py-2 rounded-md text-sm" />
+                </div>
+            </div>
+
+            <div id="products" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Product tile (repeat) -->
+
+                <!-- Example product items are generated by JS for demo; skeleton markup for accessibility -->
+            </div>
+
+            <div class="mt-6 text-center">
+                <a href="#" class="text-sm underline text-gray-500">View full catalogue & export pricing sheet (CSV)</a>
+            </div>
+        </section>
+
+        <!-- Why Choose Us -->
+        <section class="mb-12">
+            <h3 class="text-2xl font-bold">Why Choose Cartrex</h3>
+            <div class="mt-6 grid md:grid-cols-3 gap-6">
+                <div class="p-6 border rounded-lg">
+                    <div class="text-primary font-semibold">Quality Assurance</div>
+                    <div class="mt-2 text-gray-600 text-sm">Rigorous QA and compatibility testing for every batch before
+                        dispatch.</div>
+                </div>
+                <div class="p-6 border rounded-lg">
+                    <div class="text-primary font-semibold">Guaranteed Compatibility</div>
+                    <div class="mt-2 text-gray-600 text-sm">Engineered for consistent performance across models and
+                        fleets.</div>
+                </div>
+                <div class="p-6 border rounded-lg">
+                    <div class="text-primary font-semibold">Same-day Delivery</div>
+                    <div class="mt-2 text-gray-600 text-sm">Metro areas supported with SLAs; nationwide shipping options
+                        available.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Corporate Accounts -->
+        <section id="corporate" class="mb-12 bg-gray-50 p-6 rounded-xl">
+            <div class="flex flex-col lg:flex-row gap-6 items-center">
+                <div class="flex-1">
+                    <h3 class="text-2xl font-bold">Corporate Accounts</h3>
+                    <p class="mt-3 text-gray-600">Register a corporate account to unlock volume discounts, consolidated
+                        invoicing, API ordering and dedicated account management.</p>
+
+                    <ol class="mt-4 text-sm space-y-2 text-gray-700">
+                        <li><span class="font-semibold">Step 1:</span> Register your company profile and procurement
+                            contacts.</li>
+                        <li><span class="font-semibold">Step 2:</span> Verify your account and request custom pricing.
+                        </li>
+                        <li><span class="font-semibold">Step 3:</span> Integrate our ordering API or use portal for
+                            scheduled replenishment.</li>
+                    </ol>
+
+                    <div class="mt-6 flex gap-3">
+                        <button id="openEnterpriseForm" class="px-5 py-3 rounded-md bg-primary text-white">Register
+                            Business</button>
+                        <a href="#" class="px-5 py-3 rounded-md border border-gray-200">Download Procurement Guide
+                            (PDF)</a>
+                    </div>
+                </div>
+
+                <div class="w-full lg:w-96 bg-white p-4 rounded-lg shadow-soft-lg">
+                    <div class="text-sm text-gray-500">Account Preview</div>
+                    <div class="mt-3 grid grid-cols-2 gap-3">
+                        <div class="p-3 bg-gray-50 rounded">
+                            <div class="text-xs text-gray-500">Active Contracts</div>
+                            <div class="font-semibold">14</div>
+                        </div>
+                        <div class="p-3 bg-gray-50 rounded">
+                            <div class="text-xs text-gray-500">Avg. Monthly Spend</div>
+                            <div class="font-semibold">R 124,600</div>
+                        </div>
+                        <div class="p-3 bg-gray-50 rounded">
+                            <div class="text-xs text-gray-500">Usage Reports</div>
+                            <div class="font-semibold">Automated</div>
+                        </div>
+                        <div class="p-3 bg-gray-50 rounded">
+                            <div class="text-xs text-gray-500">API Status</div>
+                            <div class="font-semibold text-green-600">Connected</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sustainability & Recycling -->
+        <section id="sustainability" class="mb-12">
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <h3 class="text-2xl font-bold">Sustainability & Recycling</h3>
+                    <p class="mt-4 text-gray-600">We run certified recycling programs and partner with logistics
+                        providers to reduce carbon impact. Return empty cartridges for credit and participate in our
+                        remanufacturing streams.</p>
+
+                    <ul class="mt-6 space-y-3 text-sm">
+                        <li>• Cartridge take-back & certified recycling</li>
+                        <li>• Carbon-neutral shipping options for enterprise contracts</li>
+                        <li>• Remanufactured lines backed by performance guarantees</li>
+                    </ul>
+                </div>
+
+                <div class="rounded-lg overflow-hidden shadow-soft-lg">
+                    <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder"
+                        alt="Sustainability" class="w-full h-full object-cover" />
+                </div>
+            </div>
+        </section>
+
+        <!-- Partners & Clients -->
+        <section id="partners" class="mb-12">
+            <h3 class="text-2xl font-bold">Partners & Clients</h3>
+            <div class="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-6 items-center">
+                <!-- Placeholder logos -->
+                <div class="p-4 bg-white rounded border flex items-center justify-center"><img
+                        src="https://via.placeholder.com/120x40?text=Bank" alt="client" /></div>
+                <div class="p-4 bg-white rounded border flex items-center justify-center"><img
+                        src="https://via.placeholder.com/120x40?text=University" alt="client" /></div>
+                <div class="p-4 bg-white rounded border flex items-center justify-center"><img
+                        src="https://via.placeholder.com/120x40?text=Retail" alt="client" /></div>
+                <div class="p-4 bg-white rounded border flex items-center justify-center"><img
+                        src="https://via.placeholder.com/120x40?text=Enterprise" alt="client" /></div>
+            </div>
+        </section>
+
+        <!-- Customer Portal / Dashboard Mockup -->
+        <section class="mb-12">
+            <h3 class="text-2xl font-bold">Customer Portal — Dashboard Preview</h3>
+            <div class="mt-6 grid lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-2 p-6 bg-white rounded-lg shadow-soft-lg">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <div class="text-xs text-gray-500">Usage This Month</div>
+                            <div class="text-2xl font-semibold">R 92,400</div>
+                        </div>
+                        <div class="text-sm text-gray-500">API Calls Today: <span class="font-medium">1,204</span></div>
+                    </div>
+
+                    <div class="mt-6 h-40 bg-gray-50 rounded flex items-center justify-center text-gray-400">
+                        [Interactive chart placeholder]</div>
+
+                    <div class="mt-6 grid grid-cols-3 gap-4">
+                        <div class="p-3 bg-gray-50 rounded">Open Orders<div class="font-semibold mt-2">3</div>
+                        </div>
+                        <div class="p-3 bg-gray-50 rounded">Pending Invoices<div class="font-semibold mt-2">2</div>
+                        </div>
+                        <div class="p-3 bg-gray-50 rounded">Return Credits<div class="font-semibold mt-2">R 1,560</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-6 bg-white rounded-lg shadow-soft-lg">
+                    <div class="text-xs text-gray-500">Recent Activity</div>
+                    <ul class="mt-3 text-sm space-y-2">
+                        <li class="flex justify-between"><span>Order #45231</span><span
+                                class="text-gray-500">Dispatched</span></li>
+                        <li class="flex justify-between"><span>API key rotated</span><span
+                                class="text-gray-500">Today</span></li>
+                        <li class="flex justify-between"><span>Invoice #998</span><span
+                                class="text-gray-500">Pending</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact & Support -->
+        <section id="contact" class="mb-12">
+            <div class="grid md:grid-cols-2 gap-8 items-start">
+                <div>
+                    <h3 class="text-2xl font-bold">Contact & Support</h3>
+                    <p class="text-gray-600 mt-2">Dedicated enterprise support — live chat, WhatsApp and email. For
+                        large procurements, use our corporate inquiry form below.</p>
+
+                    <div class="mt-6 space-y-3 text-sm">
+                        <div class="flex items-center gap-3"><span class="p-2 bg-gray-100 rounded">💬</span> Live Chat —
+                            24/7 for registered clients</div>
+                        <div class="flex items-center gap-3"><span class="p-2 bg-gray-100 rounded">📞</span> WhatsApp:
+                            +27 82 000 0000</div>
+                        <div class="flex items-center gap-3"><span class="p-2 bg-gray-100 rounded">✉️</span> Email:
+                            enterprise@cartrexglobal.com</div>
+                    </div>
+                </div>
+
+                <form id="inquiryForm" class="p-6 bg-white rounded-lg shadow-soft-lg">
+                    <div class="grid grid-cols-1 gap-3">
+                        <input name="company" placeholder="Company Name" class="border px-3 py-2 rounded-md focus-ring"
+                            required />
+                        <input name="contact" placeholder="Contact Name" class="border px-3 py-2 rounded-md focus-ring"
+                            required />
+                        <input name="email" placeholder="Work Email" type="email"
+                            class="border px-3 py-2 rounded-md focus-ring" required />
+                        <select name="type" class="border px-3 py-2 rounded-md">
+                            <option>Bulk Pricing</option>
+                            <option>Contract Supply</option>
+                            <option>API Integration</option>
+                        </select>
+                        <textarea name="details" placeholder="Tell us about your requirements" rows="4"
+                            class="border px-3 py-2 rounded-md"></textarea>
+                        <div class="flex items-center gap-3">
+                            <button type="submit" class="px-4 py-2 bg-primary text-white rounded-md">Submit
+                                Inquiry</button>
+                            <button id="requestCallback" type="button" class="px-4 py-2 border rounded-md">Request
+                                Callback</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <footer class="border-t pt-8 pb-12 mt-12 text-sm text-gray-500">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                <div>© <span id="year"></span> Cartrex Global Supplies — All rights reserved.</div>
+                <div class="flex items-center gap-4">
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                    <a href="#">Sustainability</a>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Cart sidebar -->
+    <aside id="cartSidebar"
+        class="fixed right-0 top-0 h-full w-96 bg-white shadow-lg transform translate-x-full transition-transform">
+        <div class="p-6">
+            <div class="flex items-center justify-between">
+                <h4 class="font-semibold">Cart</h4>
+                <button id="closeCart" class="text-gray-400">✕</button>
+            </div>
+            <div id="cartItems" class="mt-4 space-y-4 text-sm text-gray-700">No items yet.</div>
+
+            <div class="mt-6">
+                <div class="flex items-center justify-between text-sm text-gray-500"><span>Subtotal</span><span
+                        id="subtotal">R 0</span></div>
+                <button id="checkoutBtn"
+                    class="mt-4 w-full px-4 py-3 bg-primary text-white rounded-md">Checkout</button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Quick View Modal -->
+    <div id="quickView" class="fixed inset-0 bg-black/40 hidden items-center justify-center p-6">
+        <div class="bg-white rounded-lg max-w-3xl w-full p-6">
+            <div class="flex justify-between items-start">
+                <h4 id="qTitle" class="text-lg font-semibold">Product Title</h4>
+                <button id="closeQuick" class="text-gray-400">✕</button>
+            </div>
+            <div class="mt-4 grid md:grid-cols-2 gap-6">
+                <div class="h-56 bg-gray-50 rounded flex items-center justify-center">[Product Image]</div>
+                <div>
+                    <div id="qBrand" class="text-sm text-gray-500">Brand</div>
+                    <div id="qPrice" class="mt-2 font-semibold text-xl">R 0</div>
+                    <p id="qDesc" class="mt-3 text-gray-600 text-sm">Description</p>
+
+                    <div class="mt-6 flex gap-3">
+                        <input id="qQty" type="number" min="1" value="1" class="w-20 border px-3 py-2 rounded-md" />
+                        <button id="qAdd" class="px-4 py-2 bg-primary text-white rounded-md">Add to Cart</button>
+                        <button id="qClose" class="px-4 py-2 border rounded-md">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Basic demo data and interactions for catalog, quick view, cart
+        const productsData = [
+            { id: 1, title: 'HP 652XL Black Ink Cartridge', brand: 'HP', category: 'cartridge', price: 220.00, desc: 'High-yield black ink compatible with DeskJet and OfficeJet.' },
+            { id: 2, title: 'Canon 055 Toner (Genuine)', brand: 'Canon', category: 'toner', price: 950.00, desc: 'Long-life toner for Canon color lasers.' },
+            { id: 3, title: 'Brother TN-2420 Toner', brand: 'Brother', category: 'toner', price: 680.00, desc: 'Standard yield OEM toner.' },
+            { id: 4, title: 'Universal Maintenance Kit', brand: 'Cartrex', category: 'accessory', price: 420.00, desc: 'Maintenance kit for enterprise printers.' },
+            { id: 5, title: 'Samsung CLT-K406S Black', brand: 'Samsung', category: 'toner', price: 540.00, desc: 'OEM black toner cartridge.' },
+            { id: 6, title: 'HP PageWide Enterprise Printer', brand: 'HP', category: 'printer', price: 14500.00, desc: 'High-volume enterprise printer with network features.' }
+        ];
+
+        // util
+        const $ = s => document.querySelector(s);
+        const $$ = s => Array.from(document.querySelectorAll(s));
+
+        function renderProducts(filter = { brand: 'all', category: 'all', q: '' }) {
+            const container = $('#products');
+            container.innerHTML = '';
+            const items = productsData.filter(p => {
+                if (filter.brand !== 'all' && p.brand !== filter.brand) return false;
+                if (filter.category !== 'all' && p.category !== filter.category) return false;
+                if (filter.q && !(`${p.title} ${p.brand} ${p.desc}`.toLowerCase().includes(filter.q.toLowerCase()))) return false;
+                return true;
+            });
+
+            for (const p of items) {
+                const div = document.createElement('article');
+                div.className = 'tile-enter bg-white p-4 rounded-lg border hover:shadow-soft-lg transition';
+                div.innerHTML = `
+          <div class="h-40 bg-gray-50 rounded flex items-center justify-center text-gray-400">[Image]</div>
+          <div class="mt-3 flex justify-between items-start">
+            <div>
+              <div class="text-sm text-gray-500">${p.brand}</div>
+              <h4 class="font-medium">${p.title}</h4>
+            </div>
+            <div class="text-right">
+              <div class="font-semibold">R ${p.price.toFixed(2)}</div>
+              <div class="text-xs text-gray-500">SKU: ${p.id}</div>
+            </div>
+          </div>
+          <div class="mt-4 flex items-center gap-2">
+            <button data-id="${p.id}" class="quickViewBtn px-3 py-2 text-sm border rounded-md">Quick view</button>
+            <button data-id="${p.id}" class="addToCartBtn ml-auto px-3 py-2 bg-primary text-white rounded-md">Add</button>
+          </div>
+        `;
+                container.appendChild(div);
+                // reveal animation
+                requestAnimationFrame(() => div.classList.add('show'));
+            }
+        }
+
+        // initial render
+        renderProducts({ brand: 'all', category: 'all', q: '' });
+
+        // Filters
+        $('#brandFilter').addEventListener('change', () => {
+            renderProducts({ brand: $('#brandFilter').value, category: $('#categoryFilter').value, q: $('#searchInput').value });
+        });
+        $('#categoryFilter').addEventListener('change', () => {
+            renderProducts({ brand: $('#brandFilter').value, category: $('#categoryFilter').value, q: $('#searchInput').value });
+        });
+        $('#searchInput').addEventListener('input', () => {
+            renderProducts({ brand: $('#brandFilter').value, category: $('#categoryFilter').value, q: $('#searchInput').value });
+        });
+
+        // delegate quick view and add to cart
+        document.addEventListener('click', (e) => {
+            if (e.target.matches('.quickViewBtn')) {
+                const id = +e.target.dataset.id; openQuickView(id);
+            }
+            if (e.target.matches('.addToCartBtn')) {
+                const id = +e.target.dataset.id; addToCart(id, 1);
+            }
+        });
+
+        // Quick view
+        function openQuickView(id) {
+            const p = productsData.find(x => x.id === id);
+            $('#qTitle').textContent = p.title;
+            $('#qBrand').textContent = p.brand;
+            $('#qPrice').textContent = `R ${p.price.toFixed(2)}`;
+            $('#qDesc').textContent = p.desc;
+            $('#quickView').classList.remove('hidden');
+        }
+        $('#closeQuick').addEventListener('click', () => $('#quickView').classList.add('hidden'));
+        $('#qClose').addEventListener('click', () => $('#quickView').classList.add('hidden'));
+
+        // Cart logic (simple demo)
+        let cart = [];
+        function addToCart(id, qty) {
+            const p = productsData.find(x => x.id === id);
+            const existing = cart.find(i => i.id === id);
+            if (existing) existing.qty += qty; else cart.push({ id: p.id, title: p.title, price: p.price, qty });
+            updateCartUI();
+        }
+        function updateCartUI() {
+            $('#cartCount').textContent = cart.reduce((s, i) => s + i.qty, 0);
+            const container = $('#cartItems');
+            if (cart.length === 0) container.innerHTML = 'No items yet.';
+            else container.innerHTML = cart.map(i => `<div class="flex justify-between items-center"><div><div class="font-medium">${i.title}</div><div class="text-xs text-gray-500">Qty: ${i.qty}</div></div><div>R ${(i.price * i.qty).toFixed(2)}</div></div>`).join('');
+            $('#subtotal').textContent = 'R ' + cart.reduce((s, i) => s + i.price * i.qty, 0).toFixed(2);
+        }
+
+        // Cart sidebar toggles
+        $('#cartToggle').addEventListener('click', () => $('#cartSidebar').style.transform = 'translateX(0)');
+        $('#closeCart').addEventListener('click', () => $('#cartSidebar').style.transform = 'translateX(100%)');
+
+        // Quick view add
+        $('#qAdd').addEventListener('click', () => {
+            const id = productsData[0].id; // simplified: in real app pass id
+            const qty = parseInt($('#qQty').value) || 1;
+            // find title in modal
+            const title = $('#qTitle').textContent;
+            const p = productsData.find(x => x.title === title);
+            if (p) addToCart(p.id, qty);
+            $('#quickView').classList.add('hidden');
+        });
+
+        // Enterprise form handling (demo)
+        $('#inquiryForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Thank you — your inquiry has been submitted. A representative will contact you.');
+            e.target.reset();
+        });
+
+        // small helpers
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // accessibility: close quick view with Escape
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { $('#quickView').classList.add('hidden'); $('#cartSidebar').style.transform = 'translateX(100%)'; } });
+
+    </script>
+</body>
+
+</html>

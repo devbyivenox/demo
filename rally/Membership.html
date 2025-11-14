@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Membership & Privileges | Rally & Roam</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F6F4F1;
+            color: #1B1F23;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .gold-line {
+            height: 1px;
+            background: linear-gradient(to right, transparent, #C9A66B, transparent);
+        }
+
+        .fade-in {
+            animation: fadeIn 1.2s ease-in-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hover-reveal:hover {
+            background-color: #EAE6DF;
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+
+<body class="antialiased">
+
+    <!-- Hero -->
+    <section class="relative min-h-[80vh] flex items-center justify-center bg-center bg-cover"
+        style="background-image: url('images/membership-hero.jpg');">
+        <div class="absolute inset-0 bg-gradient-to-b from-black/40 to-black/70"></div>
+        <div class="relative z-10 text-center text-white px-6 fade-in">
+            <h1 class="text-5xl md:text-6xl font-semibold mb-4">Membership & Privileges</h1>
+            <p class="max-w-2xl mx-auto text-lg md:text-xl text-white/85">An invitation into the Rally & Roam circle —
+                where discerning travelers and athletes connect through sport, culture, and shared experience.</p>
+        </div>
+    </section>
+
+    <!-- Intro -->
+    <section class="py-20 px-6 md:px-20 bg-[#F6F4F1] text-center">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-semibold mb-6 text-[#0A2133]">Exclusivity with Purpose</h2>
+            <div class="gold-line w-24 mx-auto mb-8"></div>
+            <p class="text-lg text-gray-700 leading-relaxed">
+                Membership with Rally & Roam is not a transaction — it’s a shared philosophy of movement, community, and
+                craftsmanship in travel.
+                Our members are leaders, creators, and collectors of experience who value authenticity, discretion, and
+                the joy of connection.
+            </p>
+        </div>
+    </section>
+
+    <!-- Membership Tiers -->
+    <section class="py-20 px-6 md:px-20 bg-white">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-10 fade-in">
+
+            <!-- Explorer -->
+            <div class="hover-reveal rounded-3xl overflow-hidden shadow-md bg-[#F6F4F1] p-10 text-center">
+                <h3 class="text-2xl font-semibold text-[#0A2133] mb-3">Explorer</h3>
+                <div class="gold-line w-16 mx-auto mb-6"></div>
+                <p class="text-gray-700 leading-relaxed mb-6">For those beginning their journey with Rally & Roam.
+                    Gain access to select hosted experiences, curated club exchanges, and priority invitations to open
+                    events.</p>
+                <p class="font-semibold text-[#C9A66B]">Invitation by Referral</p>
+            </div>
+
+            <!-- Connoisseur -->
+            <div class="hover-reveal rounded-3xl overflow-hidden shadow-md bg-[#F6F4F1] p-10 text-center">
+                <h3 class="text-2xl font-semibold text-[#0A2133] mb-3">Connoisseur</h3>
+                <div class="gold-line w-16 mx-auto mb-6"></div>
+                <p class="text-gray-700 leading-relaxed mb-6">Reserved for seasoned travelers and club leaders seeking
+                    private access to bespoke itineraries,
+                    concierge services, and co-hosted group journeys.</p>
+                <p class="font-semibold text-[#C9A66B]">Invitation by Application</p>
+            </div>
+
+            <!-- Patron -->
+            <div class="hover-reveal rounded-3xl overflow-hidden shadow-md bg-[#F6F4F1] p-10 text-center">
+                <h3 class="text-2xl font-semibold text-[#0A2133] mb-3">Patron</h3>
+                <div class="gold-line w-16 mx-auto mb-6"></div>
+                <p class="text-gray-700 leading-relaxed mb-6">Our most exclusive tier.
+                    Tailored global experiences, first access to new destinations, private retreats, and co-branded
+                    travel opportunities.</p>
+                <p class="font-semibold text-[#C9A66B]">Invitation Only</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Events Preview -->
+    <section class="py-20 px-6 md:px-20 bg-[#F6F4F1]">
+        <div class="max-w-6xl mx-auto text-center fade-in">
+            <h2 class="text-3xl md:text-4xl font-semibold mb-6 text-[#0A2133]">Private Events Calendar</h2>
+            <div class="gold-line w-24 mx-auto mb-8"></div>
+            <p class="text-gray-700 max-w-3xl mx-auto mb-12">Throughout the year, Rally & Roam members receive
+                invitations to private tournaments, retreats, and social gatherings across Europe, Asia, and the
+                Americas.</p>
+
+            <div class="grid md:grid-cols-3 gap-8 text-left">
+                <div class="bg-white p-8 rounded-3xl shadow hover-reveal">
+                    <h4 class="font-semibold text-xl text-[#0A2133] mb-2">Riviera Padel Retreat</h4>
+                    <p class="text-gray-600 mb-2">Côte d’Azur, France</p>
+                    <p class="text-sm text-gray-500">June 2025</p>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow hover-reveal">
+                    <h4 class="font-semibold text-xl text-[#0A2133] mb-2">Alpine Club Summit</h4>
+                    <p class="text-gray-600 mb-2">Verbier, Switzerland</p>
+                    <p class="text-sm text-gray-500">September 2025</p>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow hover-reveal">
+                    <h4 class="font-semibold text-xl text-[#0A2133] mb-2">Desert Racquets & Retreats</h4>
+                    <p class="text-gray-600 mb-2">Marrakech, Morocco</p>
+                    <p class="text-sm text-gray-500">November 2025</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Invitation Form -->
+    <section class="py-24 px-6 md:px-20 bg-white">
+        <div class="max-w-4xl mx-auto text-center fade-in">
+            <h2 class="text-3xl md:text-4xl font-semibold mb-6 text-[#0A2133]">Request an Invitation</h2>
+            <div class="gold-line w-24 mx-auto mb-8"></div>
+            <p class="text-gray-700 mb-10 max-w-2xl mx-auto">Membership inquiries are reviewed privately by our team.
+                Please complete the form below to begin your introduction.</p>
+
+            <form class="grid md:grid-cols-2 gap-6 text-left">
+                <div>
+                    <label class="block text-gray-700 mb-2 font-medium">Full Name</label>
+                    <input type="text"
+                        class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:border-[#C9A66B]"
+                        required>
+                </div>
+                <div>
+                    <label class="block text-gray-700 mb-2 font-medium">Email</label>
+                    <input type="email"
+                        class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:border-[#C9A66B]"
+                        required>
+                </div>
+                <div class="md:col-span-2">
+                    <label class="block text-gray-700 mb-2 font-medium">Preferred Membership Tier</label>
+                    <select
+                        class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:border-[#C9A66B]">
+                        <option>Explorer</option>
+                        <option>Connoisseur</option>
+                        <option>Patron</option>
+                    </select>
+                </div>
+                <div class="md:col-span-2">
+                    <label class="block text-gray-700 mb-2 font-medium">Message / Introduction</label>
+                    <textarea rows="5"
+                        class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:border-[#C9A66B]"></textarea>
+                </div>
+                <div class="md:col-span-2 text-center">
+                    <button type="submit"
+                        class="px-10 py-3 bg-[#C9A66B] text-[#0A2133] font-semibold rounded-full hover:bg-[#d7b77a] transition">Submit
+                        Request</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#1B1F23] text-white py-12">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between gap-6">
+            <div>
+                <h4 class="font-semibold text-lg mb-2">Rally & Roam</h4>
+                <p class="text-white/70">Luxury Padel & Travel Experiences<br>By Invitation Only</p>
+            </div>
+            <div class="text-white/70">
+                <p>membership@rallyandroam.com</p>
+                <p>© 2025 Rally & Roam. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>

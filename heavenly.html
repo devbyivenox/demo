@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Avianto Interiors — Luxury Interior Renovations</title>
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;900&family=Inter:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Feather icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+
+    <style>
+        :root {
+            --gold-1: #f6c85f;
+            --gold-2: #e6b24a;
+        }
+
+        body {
+            font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: "Playfair Display", serif;
+        }
+
+        /* luxury subtle shine on gold elements */
+        .gold-gradient {
+            background: linear-gradient(90deg, var(--gold-1), var(--gold-2));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* small card shadow */
+        .lux-shadow {
+            box-shadow: 0 8px 30px rgba(5, 10, 10, 0.12);
+        }
+
+        /* hero overlay blend for better readability */
+        .hero-overlay {
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.45));
+        }
+
+        /* smooth appear */
+        .fade-in {
+            transform: translateY(8px);
+            opacity: 0;
+            transition: all .6s ease;
+        }
+
+        .fade-in.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* nav shrink */
+        .nav-shrink {
+            padding-top: .3rem !important;
+            padding-bottom: .3rem !important;
+        }
+
+        .logo-shrink {
+            transform: scale(.88);
+            transition: transform .25s ease;
+        }
+
+        /* lightbox placeholder behavior */
+        .portfolio-item:hover .overlay {
+            opacity: .9;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- STICKY HEADER -->
+    <header id="site-header" class="fixed top-0 left-0 w-full z-50">
+        <!-- top info -->
+        <div class="bg-gray-900 text-yellow-300 text-sm py-2 px-6">
+            <div class="container mx-auto flex items-center justify-between">
+                <div class="flex items-center gap-6">
+                    <div class="flex items-center gap-2"><i data-feather="mail"
+                            class="w-4 h-4"></i><span>info@aviantointeriors.co.za</span></div>
+                    <div class="flex items-center gap-2"><i data-feather="phone" class="w-4 h-4"></i><span>+27 82 555
+                            7890</span></div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <a aria-label="facebook" href="#" class="hover:text-white"><i data-feather="facebook"
+                            class="w-4 h-4"></i></a>
+                    <a aria-label="instagram" href="#" class="hover:text-white"><i data-feather="instagram"
+                            class="w-4 h-4"></i></a>
+                    <a aria-label="linkedin" href="#" class="hover:text-white"><i data-feather="linkedin"
+                            class="w-4 h-4"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- main nav -->
+        <nav id="main-nav" class="bg-white/5 backdrop-blur-sm border-b border-yellow-200/10">
+            <div class="container mx-auto flex items-center justify-between px-6 py-4 transition-all duration-300">
+                <a href="#" class="flex items-center gap-3">
+                    <div class="rounded-md p-2 lux-shadow" style="background:linear-gradient(180deg,#0f1724,#0b1220)">
+                        <!-- simple monogram -->
+                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" aria-hidden>
+                            <rect width="24" height="24" rx="6" fill="#071021"></rect>
+                            <path d="M6 16V8L12 12L18 8V16" stroke="url(#g)" stroke-width="1.5" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                            <defs>
+                                <linearGradient id="g" x1="0" x2="1">
+                                    <stop offset="0" stop-color="#f6c85f" />
+                                    <stop offset="1" stop-color="#e6b24a" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="text-xl font-semibold text-white">Avianto</div>
+                        <div class="text-xs text-yellow-200 -mt-1">Luxury Interiors</div>
+                    </div>
+                </a>
+
+                <!-- desktop links -->
+                <div class="hidden md:flex items-center gap-8 text-sm font-medium text-white/90">
+                    <a class="hover:text-yellow-300 transition" href="#home">Home</a>
+                    <a class="hover:text-yellow-300 transition" href="#services">Services</a>
+                    <a class="hover:text-yellow-300 transition" href="#portfolio">Portfolio</a>
+                    <a class="hover:text-yellow-300 transition" href="#process">Process</a>
+                    <a class="hover:text-yellow-300 transition" href="#contact">Contact</a>
+                </div>
+
+                <!-- actions -->
+                <div class="flex items-center gap-4">
+                    <a href="#contact"
+                        class="hidden md:inline-block bg-yellow-500 text-gray-900 px-4 py-2 text-sm font-semibold rounded-md hover:brightness-95 transition">Request
+                        Quote</a>
+                    <button id="mobile-menu-btn" class="md:hidden text-yellow-300"><i data-feather="menu"></i></button>
+                </div>
+            </div>
+
+            <!-- mobile dropdown -->
+            <div id="mobile-menu" class="hidden md:hidden bg-gray-900/95">
+                <div class="px-6 py-4 flex flex-col gap-3">
+                    <a href="#home" class="text-white">Home</a>
+                    <a href="#services" class="text-white">Services</a>
+                    <a href="#portfolio" class="text-white">Portfolio</a>
+                    <a href="#process" class="text-white">Process</a>
+                    <a href="#contact" class="text-white">Contact</a>
+                    <a href="#contact"
+                        class="mt-2 inline-block bg-yellow-500 text-gray-900 px-4 py-2 rounded-md text-sm font-semibold">Request
+                        Quote</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- auto offset container (script below updates this) -->
+    <main>
+
+        <!-- HERO -->
+        <section id="home" class="relative min-h-[78vh] overflow-hidden">
+            <!-- background -->
+            <div class="absolute inset-0">
+                <img src="https://www.decorpot.com/images/blogimage1875820616future-trends-and-innovations-of-living-room-designs.jpg"
+                    alt="luxury interior" class="w-full h-full object-cover">
+                <div class="absolute inset-0 hero-overlay"></div>
+            </div>
+
+            <div class="relative container mx-auto px-6 py-24">
+                <div class="max-w-3xl text-center mx-auto">
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white leading-tight mb-4">Leaders in
+                        Luxury Interior Renovations</h1>
+                    <p class="text-lg md:text-xl text-yellow-100/90 mb-8">Kitchen architecture • Built-in wardrobes •
+                        Floating TV units • Shoe cabinets — tailored finishes, engineered precision.</p>
+                    <div class="flex justify-center gap-4">
+                        <a href="#portfolio"
+                            class="px-6 py-3 bg-transparent border border-yellow-400 text-yellow-300 rounded-md font-semibold hover:bg-yellow-500/10 transition">View
+                            Portfolio</a>
+                        <a href="#contact"
+                            class="px-6 py-3 bg-yellow-500 text-gray-900 rounded-md font-semibold hover:brightness-95 transition">Request
+                            Quote</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICES -->
+        <section id="services" class="py-20">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold">Our Expertise</h2>
+                    <p class="mt-3 text-gray-600 max-w-2xl mx-auto">We combine architecture, joinery and finishing to
+                        deliver end-to-end renovations with exquisite attention to detail.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                    <article class="bg-white rounded-lg p-6 lux-shadow">
+                        <div class="text-yellow-500 mb-4"><i data-feather="coffee" class="w-6 h-6"></i></div>
+                        <h3 class="font-semibold text-lg mb-2">Kitchen Architecture</h3>
+                        <p class="text-gray-600 text-sm">Functional & elegant kitchens with integrated appliances,
+                            worktop detailing and clever storage solutions.</p>
+                    </article>
+
+                    <article class="bg-white rounded-lg p-6 lux-shadow">
+                        <div class="text-yellow-500 mb-4"><i data-feather="box" class="w-6 h-6"></i></div>
+                        <h3 class="font-semibold text-lg mb-2">Custom Wardrobes</h3>
+                        <p class="text-gray-600 text-sm">Tailored interiors, soft-close fittings and premium materials
+                            for wardrobes that elevate daily rituals.</p>
+                    </article>
+
+                    <article class="bg-white rounded-lg p-6 lux-shadow">
+                        <div class="text-yellow-500 mb-4"><i data-feather="tv" class="w-6 h-6"></i></div>
+                        <h3 class="font-semibold text-lg mb-2">Floating TV Units</h3>
+                        <p class="text-gray-600 text-sm">Seamless media walls with cable management and floating shelves
+                            for a contemporary focal point.</p>
+                    </article>
+
+                    <article class="bg-white rounded-lg p-6 lux-shadow">
+                        <div class="text-yellow-500 mb-4"><i data-feather="award" class="w-6 h-6"></i></div>
+                        <h3 class="font-semibold text-lg mb-2">Shoe Cabinets & Joinery</h3>
+                        <p class="text-gray-600 text-sm">Elegant entryway solutions and purpose-built joinery crafted
+                            for longevity and refined aesthetics.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- PORTFOLIO -->
+        <section id="portfolio" class="py-20 bg-gray-100">
+            <div class="container mx-auto px-6">
+                <div class="flex items-center justify-between mb-8">
+                    <h2 class="text-2xl font-bold">Selected Projects</h2>
+                    <a href="#portfolio" class="text-sm text-yellow-500 hover:underline">View all projects</a>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- example items (replace images) -->
+                    <figure class="relative overflow-hidden rounded-lg bg-white lux-shadow portfolio-item">
+                        <img src="https://images.unsplash.com/photo-1549187774-b4e9b0445b2b?q=80&w=1200&auto=format&fit=crop&s=placeholder"
+                            alt="Project 1" class="w-full h-64 object-cover">
+                        <figcaption
+                            class="absolute inset-0 overlay flex items-end p-6 bg-black/40 opacity-0 transition-all transform translate-y-4">
+                            <div>
+                                <h4 class="text-white font-semibold">Modern Kitchen • Cape Town</h4>
+                                <p class="text-white/80 mt-1 text-sm">Custom cabinetry and integrated island.</p>
+                            </div>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="relative overflow-hidden rounded-lg bg-white lux-shadow portfolio-item">
+                        <img src="https://images.unsplash.com/photo-1505691723518-36a4b98a6b2b?q=80&w=1200&auto=format&fit=crop&s=placeholder"
+                            alt="Project 2" class="w-full h-64 object-cover">
+                        <figcaption
+                            class="absolute inset-0 overlay flex items-end p-6 bg-black/40 opacity-0 transition-all transform translate-y-4">
+                            <div>
+                                <h4 class="text-white font-semibold">Bespoke Wardrobe • Johannesburg</h4>
+                                <p class="text-white/80 mt-1 text-sm">Lux finishes with internal LED lighting.</p>
+                            </div>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="relative overflow-hidden rounded-lg bg-white lux-shadow portfolio-item">
+                        <img src="https://images.unsplash.com/photo-1493666438817-866a91353ca9?q=80&w=1200&auto=format&fit=crop&s=placeholder"
+                            alt="Project 3" class="w-full h-64 object-cover">
+                        <figcaption
+                            class="absolute inset-0 overlay flex items-end p-6 bg-black/40 opacity-0 transition-all transform translate-y-4">
+                            <div>
+                                <h4 class="text-white font-semibold">Floating TV Unit • Waterfront</h4>
+                                <p class="text-white/80 mt-1 text-sm">Minimal design with hidden storage.</p>
+                            </div>
+                        </figcaption>
+                    </figure>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- PROCESS -->
+        <section id="process" class="py-20">
+            <div class="container mx-auto px-6">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h3 class="text-3xl font-bold mb-4">Our Process</h3>
+                        <p class="text-gray-600 mb-6">From initial consult to final installation — we manage each step
+                            precisely to deliver a stress-free renovation experience.</p>
+                        <ul class="space-y-4 text-gray-700">
+                            <li><strong class="text-gray-900">1. Consultation:</strong> Site visit, brief & design
+                                direction.</li>
+                            <li><strong class="text-gray-900">2. Design & Approvals:</strong> CAD drawings, selections &
+                                sign-off.</li>
+                            <li><strong class="text-gray-900">3. Manufacture:</strong> Precision joinery and quality
+                                control.</li>
+                            <li><strong class="text-gray-900">4. Installation & Handover:</strong> On-time installation
+                                with meticulous finishing.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?q=80&w=900&auto=format&fit=crop&s=placeholder"
+                            alt="Process" class="w-full rounded-lg lux-shadow">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TESTIMONIALS -->
+        <section class="py-16 bg-yellow-50">
+            <div class="container mx-auto px-6">
+                <h3 class="text-2xl font-bold mb-6 text-center">What our clients say</h3>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <blockquote class="bg-white p-6 rounded-lg lux-shadow">
+                        <p class="text-gray-700">“Avianto transformed our kitchen — the workmanship is exceptional and
+                            every detail was considered.”</p>
+                        <footer class="mt-4 text-sm text-gray-600">— Laura M., Cape Town</footer>
+                    </blockquote>
+                    <blockquote class="bg-white p-6 rounded-lg lux-shadow">
+                        <p class="text-gray-700">“Professional, tidy and the final result exceeded our expectations.”
+                        </p>
+                        <footer class="mt-4 text-sm text-gray-600">— Jason R., Johannesburg</footer>
+                    </blockquote>
+                    <blockquote class="bg-white p-6 rounded-lg lux-shadow">
+                        <p class="text-gray-700">“Elegant wardrobes and clever storage solutions — highly recommend.”
+                        </p>
+                        <footer class="mt-4 text-sm text-gray-600">— N. Patel, Durban</footer>
+                    </blockquote>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact" class="py-20">
+            <div class="container mx-auto px-6">
+                <div class="max-w-3xl mx-auto bg-white rounded-lg lux-shadow p-8">
+                    <h3 class="text-2xl font-bold mb-4">Request a Quote</h3>
+                    <p class="text-gray-600 mb-6">Tell us about your project and we’ll get back with a tailored
+                        proposal.</p>
+                    <form id="contact-form" class="space-y-4">
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <input name="name" required placeholder="Full name"
+                                class="border border-gray-200 p-3 rounded-md w-full" />
+                            <input name="phone" required placeholder="Phone or WhatsApp"
+                                class="border border-gray-200 p-3 rounded-md w-full" />
+                        </div>
+                        <input name="email" type="email" placeholder="Email"
+                            class="border border-gray-200 p-3 rounded-md w-full" />
+                        <textarea name="message" rows="5" placeholder="Brief description of project / budget / timeline"
+                            class="border border-gray-200 p-3 rounded-md w-full"></textarea>
+                        <div class="flex items-center gap-4">
+                            <button type="submit"
+                                class="bg-yellow-500 px-5 py-3 rounded-md font-semibold text-gray-900 hover:brightness-95 transition">Send
+                                Request</button>
+                            <a href="https://wa.me/0665607043" target="_blank"
+                                class="text-gray-600 hover:text-gray-900 flex items-center gap-2"><i
+                                    data-feather="message-square"></i> Quick WhatsApp</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="bg-gray-900 text-white py-8">
+            <div class="container mx-auto px-6 text-center">
+                <p class="text-sm">© <span id="year"></span> Avianto Interiors. All rights reserved.</p>
+            </div>
+        </footer>
+    </main>
+
+    <!-- floating whatsapp CTA -->
+    <a href="https://wa.me/0665607043" target="_blank"
+        class="fixed right-6 bottom-6 bg-green-600 text-white p-4 rounded-full shadow-lg flex items-center gap-3 z-50">
+        <i data-feather="message-circle" class="w-5 h-5"></i>
+        <span class="hidden md:inline text-sm font-semibold">WhatsApp</span>
+    </a>
+
+    <script>
+        feather.replace();
+
+        // mobile menu
+        const mmBtn = document.getElementById('mobile-menu-btn');
+        const mm = document.getElementById('mobile-menu');
+        mmBtn?.addEventListener('click', () => mm.classList.toggle('hidden'));
+
+        // shrink nav on scroll & set hero offset dynamically
+        const header = document.getElementById('site-header');
+        const mainNav = document.getElementById('main-nav');
+        const hero = document.getElementById('home');
+
+        function setHeroOffset() {
+            const headerHeight = header.getBoundingClientRect().height;
+            if (hero) hero.style.paddingTop = headerHeight + 'px';
+        }
+        setHeroOffset();
+        window.addEventListener('resize', setHeroOffset);
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 60) {
+                mainNav.classList.add('nav-shrink', 'bg-gray-900/95');
+                // shrink logo (apply transform)
+                document.querySelectorAll('.logo-shrink').forEach(n => n.classList.add('logo-shrink'));
+            } else {
+                mainNav.classList.remove('nav-shrink', 'bg-gray-900/95');
+                document.querySelectorAll('.logo-shrink').forEach(n => n.classList.remove('logo-shrink'));
+            }
+        });
+
+        // add simple fade-in for key blocks
+        document.querySelectorAll('.fade-in').forEach((el, idx) => {
+            setTimeout(() => el.classList.add('show'), 120 * idx);
+        });
+
+        // year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // portfolio hover reveal (small animation tweak)
+        document.querySelectorAll('.portfolio-item').forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                item.querySelector('.overlay')?.classList.add('opacity-90', 'translate-y-0');
+            });
+            item.addEventListener('mouseleave', () => {
+                item.querySelector('.overlay')?.classList.remove('opacity-90', 'translate-y-0');
+            });
+        });
+
+        // contact form basic handler (demo)
+        document.getElementById('contact-form')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Thanks — request sent. We will contact you shortly.');
+            e.target.reset();
+        });
+    </script>
+</body>
+
+</html>

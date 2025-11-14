@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rally & Roam Admin Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F6F4F1;
+            color: #1B1F23;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .gold-line {
+            height: 1px;
+            background: linear-gradient(to right, transparent, #C9A66B, transparent);
+        }
+
+        .hover-lift:hover {
+            transform: translateY(-3px);
+            transition: all 0.3s ease;
+        }
+
+        .action-btn {
+            padding: 0.25rem 0.75rem;
+            border-radius: 0.375rem;
+            font-weight: 500;
+     
+            cursor: pointer;
+        }
+
+        .sidebar a {
+            transition: all 0.3s ease;
+        }
+
+        .sidebar a:hover {
+            background-color: #C9A66B;
+            color: #0A2133;
+        }
+    </style>
+</head>
+
+<body class="flex h-screen">
+
+    <!-- Sidebar -->
+    <aside class="sidebar w-64 bg-[#0A2133] text-white flex-shrink-0 flex flex-col">
+        <div class="p-6 text-center">
+            <h1 class="text-2xl font-semibold mb-2">Rally & Roam</h1>
+            <p class="text-gray-300 text-sm">Admin Panel</p>
+        </div>
+        <nav class="flex-1 px-4 py-6 space-y-3">
+            <a href="#bookings" class="block px-4 py-3 rounded-lg">Bookings</a>
+            <a href="#events" class="block px-4 py-3 rounded-lg">Private Events</a>
+            <a href="#gallery" class="block px-4 py-3 rounded-lg">Gallery Management</a>
+            <a href="#membership" class="block px-4 py-3 rounded-lg">Membership Requests</a>
+            <a href="#settings" class="block px-4 py-3 rounded-lg">Settings</a>
+        </nav>
+        <div class="px-6 py-4">
+            <button class="bg-[#C9A66B] w-full py-2 rounded-full font-semibold hover:bg-[#d7b77a]">Logout</button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 overflow-y-auto p-6 md:p-10">
+
+        <!-- Section: Bookings -->
+        <section id="bookings" class="mb-16">
+            <h2 class="text-3xl font-semibold mb-4">Bookings</h2>
+            <div class="gold-line w-24 mb-6"></div>
+            <div class="overflow-x-auto shadow-lg rounded-xl">
+                <table class="min-w-full bg-white rounded-xl">
+                    <thead class="bg-[#F6F4F1]">
+                        <tr>
+                            <th class="py-3 px-6 text-left">Client Name</th>
+                            <th class="py-3 px-6 text-left">Experience Type</th>
+                            <th class="py-3 px-6 text-left">Dates</th>
+                            <th class="py-3 px-6 text-left">Status</th>
+                            <th class="py-3 px-6 text-center">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200">
+                        <tr class="hover:bg-gray-50">
+                            <td class="py-4 px-6">John Smith</td>
+                            <td class="py-4 px-6">Group Padel Retreat</td>
+                            <td class="py-4 px-6">12–18 June 2025</td>
+                            <td class="py-4 px-6">Confirmed</td>
+                            <td class="py-4 px-6 text-center space-x-2">
+                                <button class="action-btn bg-yellow-700 text-white hover:bg-yellow-800">Edit</button>
+                                <button class="action-btn bg-red-600 text-white hover:bg-red-700">Delete</button>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="py-4 px-6">Emily Roberts</td>
+                            <td class="py-4 px-6">Luxury Concierge Journey</td>
+                            <td class="py-4 px-6">25–30 July 2025</td>
+                            <td class="py-4 px-6">Pending</td>
+                            <td class="py-4 px-6 text-center space-x-2">
+                                <button class="action-btn bg-yellow-700 text-white hover:bg-yellow-800">Edit</button>
+                                <button class="action-btn bg-red-600 text-white hover:bg-red-700">Delete</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Section: Events -->
+        <section id="events" class="mb-16">
+            <h2 class="text-3xl font-semibold mb-4">Private Events</h2>
+            <div class="gold-line w-24 mb-6"></div>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-2xl shadow hover-lift">
+                    <h3 class="text-xl font-semibold mb-2">Riviera Padel Retreat</h3>
+                    <p class="text-gray-600 mb-4">12–18 June 2025</p>
+                    <div class="flex justify-between">
+                        <button class="action-btn bg-yellow-700 text-white hover:bg-yellow-800">Edit</button>
+                        <button class="action-btn bg-red-600 text-white hover:bg-red-700">Delete</button>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow hover-lift">
+                    <h3 class="text-xl font-semibold mb-2">Alpine Club Summit</h3>
+                    <p class="text-gray-600 mb-4">5–10 September 2025</p>
+                    <div class="flex justify-between">
+                        <button class="action-btn bg-yellow-700 text-white hover:bg-yellow-800">Edit</button>
+                        <button class="action-btn bg-red-600 text-white hover:bg-red-700">Delete</button>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow hover-lift">
+                    <h3 class="text-xl font-semibold mb-2">Desert Retreat</h3>
+                    <p class="text-gray-600 mb-4">15–20 November 2025</p>
+                    <div class="flex justify-between">
+                        <button class="action-btn bg-yellow-700 text-white hover:bg-yellow-800">Edit</button>
+                        <button class="action-btn bg-red-600 text-white hover:bg-red-700">Delete</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Gallery -->
+        <section id="gallery" class="mb-16">
+            <h2 class="text-3xl font-semibold mb-4">Gallery Management</h2>
+            <div class="gold-line w-24 mb-6"></div>
+            <div class="grid md:grid-cols-4 gap-6">
+                <div class="relative group rounded-2xl overflow-hidden shadow hover-lift">
+                    <img src="images/padel-court.jpg" alt="Padel Court" class="w-full h-48 object-cover">
+                    <div
+                        class="absolute inset-0 bg-black bg-opacity-30 flex justify-center items-center opacity-0 group-hover:opacity-100 transition-opacity">
+                        <button class="action-btn bg-red-600 text-white mx-2 hover:bg-red-700">Delete</button>
+                        <button class="action-btn bg-yellow-700 text-white mx-2 hover:bg-yellow-800">Edit</button>
+                    </div>
+                </div>
+                <div class="relative group rounded-2xl overflow-hidden shadow hover-lift">
+                    <img src="images/luxury-villa.jpg" alt="Luxury Villa" class="w-full h-48 object-cover">
+                    <div
+                        class="absolute inset-0 bg-black bg-opacity-30 flex justify-center items-center opacity-0 group-hover:opacity-100 transition-opacity">
+                        <button class="action-btn bg-red-600 text-white mx-2 hover:bg-red-700">Delete</button>
+                        <button class="action-btn bg-yellow-700 text-white mx-2 hover:bg-yellow-800">Edit</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Membership Requests -->
+        <section id="membership" class="mb-16">
+            <h2 class="text-3xl font-semibold mb-4">Membership Requests</h2>
+            <div class="gold-line w-24 mb-6"></div>
+            <div class="overflow-x-auto shadow-lg rounded-xl">
+                <table class="min-w-full bg-white rounded-xl">
+                    <thead class="bg-[#F6F4F1]">
+                        <tr>
+                            <th class="py-3 px-6 text-left">Name</th>
+                            <th class="py-3 px-6 text-left">Email</th>
+                            <th class="py-3 px-6 text-left">Tier Requested</th>
+                            <th class="py-3 px-6 text-left">Status</th>
+                            <th class="py-3 px-6 text-center">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200">
+                        <tr class="hover:bg-gray-50">
+                            <td class="py-4 px-6">Michael Lee</td>
+                            <td class="py-4 px-6">michael@domain.com</td>
+                            <td class="py-4 px-6">Connoisseur</td>
+                            <td class="py-4 px-6">Pending</td>
+                            <td class="py-4 px-6 text-center space-x-2">
+                                <button class="action-btn bg-yellow-700 text-white hover:bg-yellow-800">Approve</button>
+                                <button class="action-btn bg-red-600 text-white hover:bg-red-700">Reject</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+</body>
+
+</html>

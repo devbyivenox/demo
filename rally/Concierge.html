@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Travel Concierge | Rally & Roam</title>
+<!-- Fonts -->
+<link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@600;700;800&display=swap"
+    rel="stylesheet">
+
+<!-- Tailwind Play CDN (prototype) -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Tailwind config overrides (colors, fonts) -->
+<script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    ivory: '#F6F4F1',
+                    champagne: '#C9A66B',
+                    midnight: '#0A2133',
+                    emerald: '#2F6A59',
+                    anthracite: '#1B1F23'
+                },
+                fontFamily: {
+                    serif: ['"Playfair Display"', 'serif'],
+                    sans: ['Inter', 'system-ui', 'sans-serif']
+                },
+                spacing: {
+                    '18': '4.5rem'
+                },
+            }
+        }
+    }
+</script>
+
+<style>
+    :root {
+        --champagne: #C9A66B;
+        --ivory: #F6F4F1;
+        --midnight: #0A2133;
+        --emerald: #2F6A59;
+    }
+
+    /* Subtle parallax hero (prototype) */
+    .hero-bg {
+        background-image: url('https://images.unsplash.com/photo-1533236890825-8a3b9d9f1b2d?q=80&w=1600&auto=format&fit=crop');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+    }
+
+    /* Soft vignette */
+    .hero-overlay {
+        background: linear-gradient(180deg, rgba(10, 33, 51, 0.12), rgba(10, 33, 51, 0.55));
+    }
+
+    /* Gold focus ring for keyboard users */
+    .focus-gold:focus {
+        outline: 3px solid rgba(201, 166, 107, 0.22);
+        outline-offset: 3px;
+    }
+
+    /* Image subtle lift */
+    .img-lift:hover {
+        transform: translateY(-8px) scale(1.01);
+    }
+
+    .img-lift {
+        transition: transform 280ms ease;
+    }
+
+    /* Modal backdrop */
+    .modal-backdrop {
+        background: rgba(11, 18, 24, 0.6);
+    }
+
+    /* Fancy divider line */
+    .gold-line {
+        height: 1px;
+        background: linear-gradient(90deg, rgba(201, 166, 107, 0) 0%, rgba(201, 166, 107, 0.85) 50%, rgba(201, 166, 107, 0) 100%);
+    }
+
+    /* Lightbox placeholder (very small) */
+    .lightbox {
+        background: rgba(0, 0, 0, 0.85);
+        backdrop-filter: blur(6px);
+    }
+
+    /* Responsive tweaks */
+    @media (max-width: 640px) {
+        .hero-bg {
+            background-attachment: scroll;
+            /* mobile-friendly */
+        }
+    }
+</style>
+</head>
+
+<body class="antialiased">
+
+    <nav class="max-w-7xl mx-auto px-6 py-6 flex items-center justify-between">
+        <div class="flex items-center gap-4">
+            <div class="font-serif text-xl text-midnight">Rally & Roam</div>
+            <div class="hidden md:flex items-center gap-6 text-sm text-slate-600">
+                <a href="#experience" class="hover:underline">Experience</a>
+                <a href="#concierge" class="hover:underline">Concierge</a>
+                <a href="#memberships" class="hover:underline">Group Travel</a>
+                <a href="#gallery" class="hover:underline">Gallery</a>
+            </div>
+        </div>
+    
+        <div class="flex items-center gap-4">
+            <button id="bookTopBtn"
+                class="px-4 py-2 rounded-full border border-[#C9A66B] text-sm font-semibold focus-gold">Book Your
+                Experience</button>
+        </div>
+    </nav>
+
+
+    <!-- Overview Section -->
+    <section class="py-20 px-6 md:px-20 bg-[#fdfcf9]">
+        <div class="max-w-5xl mx-auto text-center">
+            <h2 class="text-3xl md:text-4xl font-semibold mb-8">Beyond Travel — A Concierge Philosophy</h2>
+            <p class="text-gray-700 text-lg leading-relaxed mb-10">
+                The Rally & Roam Concierge is your personal gateway to the world’s most refined racquet, cultural, and
+                leisure experiences.
+                From seamless <span class="font-semibold text-yellow-700">jet transfers</span> to exclusive <span
+                    class="font-semibold text-yellow-700">villa bookings</span> and
+                curated cultural immersion, our concierge service ensures every moment feels intentional, effortless,
+                and elevated.
+            </p>
+            <div class="divider my-10"></div>
+        </div>
+    </section>
+
+    <!-- Signature Journeys -->
+    <section class="py-16 bg-white">
+        <div class="max-w-6xl mx-auto px-6 md:px-10">
+            <h2 class="text-3xl font-semibold text-center mb-12">Signature Journeys</h2>
+
+            <div class="grid md:grid-cols-3 gap-10">
+                <!-- Journey 1 -->
+                <div class="hover-lift bg-[#fdfcf9] rounded-2xl shadow-sm overflow-hidden">
+                    <img src="https://images.aircharterservice.com/content/hawker-nextant-400-private-jet-charter.jpg" alt="Jet Transfers" class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-semibold mb-3">Private Jet & Seamless Transfers</h3>
+                        <p class="text-gray-600 text-base leading-relaxed">Arrive in style with our end-to-end aviation
+                            coordination — private jets, ground transfers, and on-arrival hosts ensuring your every
+                            transition feels seamless.</p>
+                    </div>
+                </div>
+
+                <!-- Journey 2 -->
+                <div class="hover-lift bg-[#fdfcf9] rounded-2xl shadow-sm overflow-hidden">
+                    <img src="https://s24806.pcdn.co/wp-content/uploads/2024/10/SantanderTower-Pickleball-970.jpg" alt="Villa Booking" class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-semibold mb-3">Bespoke Villas & Retreats</h3>
+                        <p class="text-gray-600 text-base leading-relaxed">Our team curates private villas and resorts
+                            aligned with your group's needs — from ocean-view villas in Ibiza to mountain estates in
+                            Aspen.</p>
+                    </div>
+                </div>
+
+                <!-- Journey 3 -->
+                <div class="hover-lift bg-[#fdfcf9] rounded-2xl shadow-sm overflow-hidden">
+                    <img src="https://tribeza.com/wp-content/uploads/2023/11/OtherRacquet-3-c_o-Henry-Selis-Photo.jpg" alt="Cultural Curation" class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-semibold mb-3">Bespoke Cultural Curation</h3>
+                        <p class="text-gray-600 text-base leading-relaxed">Private art dinners, local artisan visits,
+                            and cultural immersions handpicked by our concierge partners for authentic connection and
+                            discovery.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-24 bg-[#fdfcf9] text-center">
+        <h2 class="text-3xl md:text-4xl font-semibold mb-6">Request Your Concierge Consultation</h2>
+        <p class="text-gray-600 max-w-2xl mx-auto mb-10">Speak with our private concierge team to begin crafting your
+            bespoke Rally & Roam journey.</p>
+        <a href="booking.html"
+            class="inline-block bg-yellow-700 hover:bg-yellow-800 text-white px-10 py-4 rounded-full text-lg transition-all duration-300">Request
+            Consultation</a>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#111827] text-gray-400 py-12 text-center">
+        <div class="divider mb-8 mx-auto w-24 border-yellow-700"></div>
+        <p class="text-sm">© 2025 Rally & Roam. All Rights Reserved.</p>
+    </footer>
+
+</body>
+<!-- Small JS for modal + two-step form -->
+<!-- Small JS for modal + two-step form -->
+<script>
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    const modal = document.getElementById('bookingModal');
+    const openBtns = [document.getElementById('bookTopBtn'), document.getElementById('bookHeroBtn'), document.getElementById('openBooking')];
+    openBtns.forEach(b => b && b.addEventListener('click', () => modal.classList.remove('hidden')));
+
+    document.getElementById('closeModal').addEventListener('click', () => modal.classList.add('hidden'));
+    // Close when clicking backdrop
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.add('hidden'); });
+
+    // Two-step form logic
+    const step1 = document.getElementById('step1');
+    const step2 = document.getElementById('step2');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const stepLabel = document.getElementById('stepLabel');
+    let step = 1;
+
+    function showStep(n) {
+        step = n;
+        step1.classList.toggle('hidden', n !== 1);
+        step2.classList.toggle('hidden', n !== 2);
+        prevBtn.classList.toggle('hidden', n === 1);
+        nextBtn.classList.toggle('hidden', n === 2);
+        submitBtn.classList.toggle('hidden', n !== 2);
+        stepLabel.textContent = `Step ${n} of 2`;
+    }
+
+    nextBtn.addEventListener('click', () => {
+        // Minimal validation for step 1: at least name and email
+        const name = document.querySelector('input[name="name"]').value.trim();
+        const email = document.querySelector('input[name="email"]').value.trim();
+        if (!name || !email) {
+            alert('Please provide a primary contact name and email before continuing.');
+            return;
+        }
+        showStep(2);
+    });
+
+    prevBtn.addEventListener('click', () => showStep(1));
+
+    document.getElementById('bookingForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        // Simulate submission
+        const form = new FormData(e.target);
+        // For prototype – just log and show confirmation
+        console.log('Booking enquiry:', Object.fromEntries(form.entries()));
+        modal.classList.add('hidden');
+        alert('Thank you — your enquiry has been received. A Rally & Roam host will contact you within 48 hours.');
+        e.target.reset();
+        showStep(1);
+    });
+</script>
+
+</html>
